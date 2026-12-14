@@ -336,6 +336,18 @@ details.extra .daynote{margin-top:4px}
 .go li em{font-style:normal;font-size:12px;color:var(--muted);white-space:nowrap;text-align:right}
 .passes li{margin-bottom:6px}
 @media (max-width:680px){.go li{grid-template-columns:1fr;gap:1px}.go li em{text-align:left;white-space:normal}}
+.ln{display:inline-flex;align-items:center;gap:4px;font-weight:700;color:var(--ink);white-space:nowrap}
+.ln i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;min-width:21px;height:21px;padding:0 4px;border:2.5px solid var(--lc);border-radius:999px;background:#fff;color:var(--lc);font-size:10px;font-weight:800;line-height:1;letter-spacing:0}
+.ln.bus i{border-color:#8a8d9c;font-size:11px}
+.exitl{display:block;width:fit-content;max-width:100%;margin-top:4px;font-size:12.5px;font-weight:700;line-height:1.35;color:#5a4300;background:#ffe45c;border-radius:6px;padding:3px 9px;box-shadow:inset 0 -2px 0 rgba(0,0,0,.08)}
+.exitl .ln{color:#5a4300}
+.howto h4{margin:14px 0 4px;font-size:14.5px}
+.howto ul{margin:0;padding-left:18px;font-size:14px}.howto li{margin:5px 0}
+.homest{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 4px}
+.homest>div{background:#f2f6fd;border:1px solid #d3def3;border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.45}
+.homest b.c{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.jp{display:inline-block;background:#f3eee3;border-radius:6px;padding:0 6px;font-weight:700}
+@media (max-width:680px){.homest{grid-template-columns:1fr}}
 </style>
 <style>/* Leaflet 1.9.4 (BSD-2) */
 /* required styles */
@@ -1055,6 +1067,26 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <li><b>With suitcases</b> (21 Dec, 30 Dec, 3 Jan, 7 Jan): every route in the plan works by train; look for the lift signs (エレベーター) at each station. Taxi (GO app) only as a backup.</li>
       </ul>
     </details>
+    <details class="panel howto" style="margin:10px 0"><summary><h3 style="margin:0">🚪 Stations &amp; exits: how not to get lost</h3></summary>
+      <p class="sub" style="margin-top:8px">Every day in the plan has a blue <b>🚇 Getting around</b> box. The coloured circles are the line (same colour and letter as on the signs), and the <span class="exitl" style="display:inline-block;margin:0">🚪 yellow label</span> tells you which exit to take.</p>
+      <div class="homest">
+        <div><b class="c">Tokyo · 21–30 Dec</b><span class="ln" style="--lc:#B6007A"><i>E</i>Ōedo</span> + <span class="ln" style="--lc:#9C5E31"><i>F</i>Fukutoshin</span><br><b>Higashi-shinjuku</b> (E-02 / F-12)<br><span class="exitl">🚪 Exit A1: the hotel is right outside</span></div>
+        <div><b class="c">Osaka · 30 Dec–3 Jan</b><span class="ln" style="--lc:#0078BA"><i>Y</i>Yotsubashi</span><br><b>Higobashi</b> (Y-12)<br><span class="exitl">🚪 North ticket gate → Exit 3, straight into the hotel</span></div>
+        <div><b class="c">Kyoto · 3–7 Jan</b>JR / <span class="ln" style="--lc:#2E9E4F"><i>K</i>Karasuma line</span><br><b>Kyoto Station</b><br><span class="exitl">🚪 Central exit (中央口), walk 3 min east · or Porta underground exit A1</span></div>
+      </div>
+      <h4>Reading the signs</h4>
+      <ul>
+        <li><b>Follow the colour and letter.</b> Every line has a colour and a letter, and every station a number: Higashi-shinjuku is <b>E-02</b> on the Ōedo line. The numbers count up or down, so you can see how many stops are left.</li>
+        <li><b>Direction = the last stop.</b> Platforms are signed by the end station ("for Tochōmae", "for Namba"). Google Maps tells you which one.</li>
+        <li><b>Pick the exit before you leave the platform.</b> Yellow signs list the exits (A1, 3, 1-B…) with the places they lead to. Big stations have 30+ exits and the wrong one can add 10–15 min. If you're unsure, find the station map by the ticket gate.</li>
+        <li><b>Google Maps knows the exit too:</b> in transit directions, tap the walking step after the train. It usually says "Exit A1", and sometimes which car is closest to the stairs.</li>
+        <li><b>Transfers:</b> follow the colour of the next line plus the <span class="jp">乗換 Transfer</span> signs. At <b>Tochōmae</b> the Ōedo trains from your hotel stop and you cross to the other platform to continue the loop.</li>
+        <li><b>With suitcases</b> (21 &amp; 30 Dec, 3 &amp; 7 Jan): look for the lift symbol or <span class="jp">エレベーター</span>. Not every exit has one; the yellow exit signs and the station map show which do.</li>
+        <li><b>Kyoto buses:</b> get on through the middle door, tap Suica and get off at the front (flat fare ¥230 in the city). Stops at Kyoto Station are lettered: <b>B3</b> for Kinkaku-ji, <b>D2</b> for Kiyomizu.</li>
+      </ul>
+      <h4>Words worth knowing</h4>
+      <p style="font-size:14px;margin:4px 0;line-height:1.9"><span class="jp">出口 deguchi</span> exit · <span class="jp">改札 kaisatsu</span> ticket gate · <span class="jp">乗換 norikae</span> transfer · <span class="jp">北口 / 南口 / 東口 / 西口</span> north / south / east / west exit · <span class="jp">中央口</span> central exit · <span class="jp">各停</span> local (stops everywhere) · <span class="jp">快速 / 急行</span> rapid / express (skips stops)</p>
+    </details>
     <details class="alert"><summary><b>⚠ New Year closures, 29 Dec–3 Jan</b></summary>Many museums, offices and some restaurants close. Shrines and temples stay open and are at their busiest, and convenience stores never close. Shops are mostly shut on 1 Jan, and the big department-store sales (fukubukuro lucky bags) start on 2 Jan.</details>
   <div class="controls">
     <button class="chip on" data-f="all">All days</button>
@@ -1183,7 +1215,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <li><b>IC card:</b> add Suica to Apple Wallet on each iPhone (one Suica per phone). It works on trains, metros, buses and in convenience stores in Tokyo, Osaka and Kyoto. Max balance ¥20,000.</li>
         <li><b>Topping up Suica:</b> in Wallet with a <b>Mastercard or Amex</b>. Foreign-issued <b>Visa</b> cards are often refused for Suica top-ups. Backup: cash at any station ticket machine (put the phone on the IC reader) or at a 7-Eleven till. Test a small top-up at home before you leave.</li>
         <li><b>Narita ⇄ Tokyo (21 &amp; 30 Dec):</b> Skyliner round trip (booked) between Narita and Keisei Ueno, about 41 min. From Keisei Ueno to the hotel: taxi (20–25 min) or the Ōedo line from Ueno-okachimachi, no change. On 30 Dec, swap the return exchange ticket for a seat at Keisei Ueno and take a train around 10:00–10:30.</li>
-        <li><b>Each day:</b> open the day in the Plan and look at the blue <b>🚇 Getting around</b> box: every route starts from that night's hotel.</li>
+        <li><b>Each day:</b> open the day in the Plan and look at the blue <b>🚇 Getting around</b> box: every route starts from that night's hotel, with the line colours and the <b>best exit</b> in yellow. The Plan tab also has a short <b>🚪 Stations &amp; exits</b> guide.</li>
+        <li><b>26 Dec, Odaiba fireworks:</b> go out via JR to Shimbashi and the Yurikamome; come back on the Rinkai line from Tokyo Teleport to avoid the crush.</li>
         <li><b>KIX → Higobashi:</b> Nankai Rapi:t or the airport express to Namba, then the Yotsubashi subway line to Higobashi (about 1 h 15 min). The airport limousine bus is the other option.</li>
         <li><b>Osaka → Kyoto (3 Jan):</b> JR Special Rapid from Osaka Station takes about 30 min. 2–4 Jan is the return-travel peak, so go mid-morning.</li>
         <li><b>Kyoto → KIX (7 Jan):</b> the JR Haruka express leaves from Kyoto Station, next to your hotel (about 75–80 min). Take one around 16:30 for the 20:05 flight.</li>
@@ -1305,7 +1338,7 @@ const DAYS=[
   ["~20:00","Suica, eSIM, cash","Set up Suica, switch on your eSIM, and take out cash at the 7-Eleven ATM in the arrivals area if needed.","s",""],
   ["~20:15", "🎫 Collect your Skyliner tickets", "At the Skyliner counter or ticket machines in the airport station (basement of your terminal). Show the QR code / exchange number from the Keisei email and your passports. You get tonight's ticket AND the return exchange ticket for 30 Dec: keep it safe!", "b", "Narita Airport Station"],
   ["~20:30", "🚆 Skyliner → Keisei Ueno", "Booked (round trip). About 41 min, reserved seat, luggage space at the end of each car. Stay on to the last stop, Keisei Ueno (not Nippori).", "b", "Narita Airport Station"],
-  ["~21:15", "🚇 Keisei Ueno → hotel", "Walk 5–10 min to Ueno-okachimachi station (flat, along the street) and take the Toei Ōedo line straight to Higashi-shinjuku: about 25 min, no change, ~¥280 each with Suica. Use the station lifts with suitcases. The hotel is next to the station. Backup only if you're exhausted: taxi from the rank outside Keisei Ueno (~¥3,000–4,000).", "s", "E Hotel Higashi Shinjuku"],
+  ["~21:15", "🚇 Keisei Ueno → hotel", "Walk 5–10 min to Ueno-okachimachi station (flat, along the street) and take the Toei Ōedo line straight to Higashi-shinjuku: about 25 min, no change, ~¥280 each with Suica. Use the station lifts with suitcases. At Higashi-shinjuku take Exit A1: the hotel is right outside (Tully's Coffee on the ground floor). Backup only if you're exhausted: taxi from the rank outside Keisei Ueno (~¥3,000–4,000).", "s", "E Hotel Higashi Shinjuku"],
   ["~22:00","Check in · E Hotel Higashi Shinjuku","","b","E Hotel Higashi Shinjuku"],
   ["Late","Late bite","A convenience store next door, or a 24-hour ramen or gyudon shop nearby. Then sleep!","s",""]],
   note:"A long travel day. Keep a change of clothes and toiletries in your hand luggage."},
@@ -1328,7 +1361,7 @@ const DAYS=[
   ["11:30","Lunch at Azabudai Hills","Food hall and cafés in the same complex. Keep it light, big dinner tonight!","s","Azabudai Hills"],
   ["12:30","Tokyo Tower & Zōjō-ji (optional, 15 min walk)","The classic temple-in-front-of-the-tower photo, if you have energy.","s","Zojoji Temple"],
   ["13:30", "Back to the hotel to rest (nap!)", "Toei Ōedo line from Azabu-jūban towards Shinjuku/Tochōmae, change at Tochōmae for the train to Higashi-shinjuku (2 more stops). About 25 min.", "s", "E Hotel Higashi Shinjuku"],
-  ["18:30", "Ōedo line to Roppongi", "Ōedo line 2 stops to Tochōmae, change there (same station) for the train to Roppongi. About 20 min in all. Dress up a little for dinner.", "s", "Roppongi Station"],
+  ["18:30", "Ōedo line to Roppongi", "Ōedo line 2 stops to Tochōmae, change there (same station) for the train to Roppongi. About 20 min in all. At Roppongi take Exit 3: Roppongi Hills is a 6-min walk. Dress up a little for dinner.", "s", "Roppongi Station"],
   ["19:00","Christmas lights · Roppongi Hills & Keyakizaka","One of Tokyo's best Christmas illuminations, with Tokyo Tower glowing at the end of the street. Romantic photos!","s","Roppongi Keyakizaka illumination"],
   ["20:00","Pre-dinner drink or Tokyo City View (optional)","A cocktail in Roppongi, or the Roppongi Hills observation deck for the night view (check hours). Leave at 20:45 for dinner (10-min walk).","s","Tokyo City View Roppongi Hills"],
   ["21:00","🎄 Christmas Eve dinner · Omakase at Nishiazabu Isseki Sancho Bettei","Reserved. Chef's-choice omakase (sushi & seafood) at the counter. ARISTO Nishiazabu 1F, 1-8-12 Nishiazabu, Minato-ku. About a 10-min walk from Roppongi Station (Ōedo line exit). Arrive on time; tell the chef about any allergies or foods you don't eat.","b","ARISTO Nishiazabu 1-8-12 Nishiazabu Minato-ku Tokyo"],
@@ -1341,13 +1374,20 @@ const DAYS=[
   ["08:00","🗻 Mt Fuji bus tour departs","Follow the tour's programme. Bring warm layers, gloves, snacks and a charged phone. It's much colder near Fuji than in Tokyo.","b",""],
   ["Eve","Back in Shinjuku · Christmas dinner","Tours usually return around 18:00–20:00, but traffic can delay them.","s","Shinjuku"]],
   note:"Winter skies are usually clear, so this is the best season for Fuji views."},
- {id:"d1226",date:"2026-12-26",city:"tokyo",title:"Tsukiji, Ginza & Imperial Palace",tags:["Booked"],stops:[
+ {id:"d1226",date:"2026-12-26",city:"tokyo",title:"Tsukiji, Imperial Palace + Odaiba fireworks 🎆",tags:["Booked","Fireworks"],stops:[
   ["09:00","Tsukiji Outer Market breakfast","Sushi, tamagoyaki and grilled seafood. Go early because it's busy before New Year.","s","Tsukiji Outer Market"],
   ["11:00","Ginza stroll","Itoya stationery, Ginza Six rooftop, Kabuki-za.","s","Ginza Six"],
   ["13:00","Arrive at Kikyō-mon Gate","Bring passports. Check-in usually closes about 10 min before the tour.","w","Kikyomon Gate Imperial Palace"],
   ["13:30","Imperial Palace grounds tour","About 75 min of walking.","b","Imperial Palace Tokyo"],
-  ["15:00","East Gardens (Higashi Gyoen)","Open Saturdays. They close for New Year from 28 Dec, so today is the chance.","s","Imperial Palace East Gardens"],
-  ["16:30","Tokyo Station Marunouchi & KITTE rooftop","Lit-up red-brick station. Go to Ramen Street for dinner.","s","KITTE Marunouchi"]]},
+  ["14:50","East Gardens (Higashi Gyoen)","Open Saturdays. They close for New Year from 28 Dec, so today is the chance. Winter closing is early (around 16:00), so keep it short.","s","Imperial Palace East Gardens"],
+  ["15:45","🚆 Tokyo Station → Yurikamome over the Rainbow Bridge","Quick photo of the red-brick station, then JR 2 stops to Shimbashi and the driverless Yurikamome to Odaiba. Sit in the front car: the train loops onto the Rainbow Bridge right at sunset (~16:35).","s","Shimbashi Station"],
+  ["16:45","Odaiba at sunset · Statue of Liberty & Rainbow Bridge","Walk the seaside boardwalk to the Statue of Liberty for the classic Rainbow Bridge view as the lights come on. Christmas illuminations around DECKS and Aqua City.","s","Odaiba Statue of Liberty"],
+  ["17:30","Early dinner at DECKS / Aqua City","Bay-view restaurants fill up on fireworks Saturdays: eat early, or book a window table. Aqua City's food court and ramen floor are quick backups.","s","DECKS Tokyo Beach"],
+  ["18:30","Get your spot on the beach / boardwalk","The show lasts only ~5 minutes, so be in place by 18:30. Best: the wooden deck in front of DECKS or the Odaiba Marine Park beach, facing the Rainbow Bridge. If it's cold, wait inside the mall and step out at 18:50.","w","Odaiba Marine Park"],
+  ["19:00","🎆 Odaiba Rainbow Fireworks","Free, no tickets. About 1,300 fireworks in ~5 minutes over the bay, with the Rainbow Bridge lit up behind and the Tokyo Aqua Symphony fountain playing along. Held rain or shine; cancelled only in severe weather, so check the official site in the afternoon.","s","Odaiba Marine Park"],
+  ["19:10","Dessert while the crowds leave","Everyone rushes the Yurikamome right after the show. Have a hot drink or dessert for 20–30 min, then walk 5–10 min to Tokyo Teleport for the Rinkai line instead.","s","Tokyo Teleport Station"],
+  ["~20:30","Back to the hotel","Rinkai line from Tokyo Teleport: many trains run straight through to Shinjuku (about 25 min). Then Ōedo line 1 stop from Shinjuku-nishiguchi, or a 15-min walk, or a short taxi.","s","E Hotel Higashi Shinjuku"]],
+  note:"Odaiba Rainbow Fireworks 2026 run on four Saturdays (5, 12, 19 and 26 Dec) at 19:00. The 26th is the last show of the year, so it will be busy. Free, no seats: just stand on the beach or the decks. Wear your warmest layers and gloves, the sea wind is cold. Tokyo Station's Ramen Street dinner moves to another night."},
  {id:"d1227",date:"2026-12-27",city:"tokyo",title:"Yokohama: Nissan Gallery & harbour",tags:["Motor","Day trip"],stops:[
   ["09:15", "Train to Yokohama (no change)", "From Higashi-shinjuku take a Fukutoshin line train that runs through onto the Tokyu Tōyoko line (bound for Motomachi-Chūkagai) and get off at Yokohama. About 45 min, ~¥500–600 with Suica. If your train ends at Shibuya, change there on the same level.", "s", "Yokohama Station"],
   ["10:00","🏎 Nissan Global Headquarters Gallery","Free, no reservation. A 7-min walk from Yokohama Station east exit. Weekend hours 10:00–20:00. New models, concept cars and heritage cars, and you can sit in most of them. Closed 28 Dec–1 Jan and 4 Jan, so today is the day.","s","Nissan Global Headquarters Gallery"],
@@ -1356,12 +1396,13 @@ const DAYS=[
   ["16:00","Yokohama Chinatown","Japan's biggest Chinatown, good for dinner and street food.","s","Yokohama Chinatown"],
   ["Eve", "Minato Mirai night view → back to the hotel", "From Minatomirai or Motomachi-Chūkagai station, trains run straight through onto the Fukutoshin line, about 50–55 min. Check the train stops at Higashi-shinjuku (some expresses skip it; if so, change at Shinjuku-sanchome).", "s", "Minato Mirai"]],
   note:"The Nissan Gallery is closed 28–31 Dec and 1 & 4 Jan, so 27 Dec is your last Tokyo-area chance."},
- {id:"d1228",date:"2026-12-28",city:"tokyo",title:"Akihabara, Yanaka & Odaiba",tags:["Culture"],stops:[
+ {id:"d1228",date:"2026-12-28",city:"tokyo",title:"Akihabara, Yanaka & Shinjuku by night",tags:["Culture"],stops:[
   ["10:00","Akihabara","Electronics, anime, retro games and gacha.","s","Akihabara"],
   ["13:00","Yanaka Ginza & Nezu Shrine","An old, unhurried Tokyo neighbourhood. Nezu has a mini torii tunnel.","s","Yanaka Ginza"],
-  ["16:00","Odaiba","The life-size Gundam statue and Rainbow Bridge at night.","s","Odaiba Gundam"],
-  ["Eve","Shinjuku Golden Gai","Tiny bars, some with a cover charge.","s","Golden Gai Shinjuku"]],
-  note:"Swap in Kamakura (Great Buddha, about 1 h away) if you'd rather have a day trip. Many museums close on Mondays."},
+  ["16:00","Tokyo Metropolitan Government Building · free sunset view","Free observatory on the 45th floor (open 9:30–22:00; closed 29–31 Dec, so today works). Sunset is ~16:35 and on clear days you can see Mt Fuji. After dark, the free Tokyo Night & Light projection show plays on the building's facade (check the schedule).","s","Tokyo Metropolitan Government Building"],
+  ["18:00","Omoide Yokocho dinner","Smoky little yakitori alleys by Shinjuku Station's west exit.","s","Omoide Yokocho"],
+  ["Eve","Shinjuku Golden Gai","Tiny bars, some with a cover charge. A 10-min walk from the hotel.","s","Golden Gai Shinjuku"]],
+  note:"Odaiba moved to 26 Dec for the fireworks. Swap in Kamakura (Great Buddha, about 1 h away) if you'd rather have a day trip. Many museums close on Mondays."},
  {id:"d1229",date:"2026-12-29",city:"tokyo",title:"Year-end market & packing",tags:["Shopping"],stops:[
   ["10:00","Ameyoko year-end market","At its liveliest now, as locals shop for New Year food.","s","Ameyoko"],
   ["13:00","Last shopping: Don Quijote, Uniqlo, drugstores","Tax-free shopping needs your passport.","s",""],
@@ -1372,7 +1413,7 @@ const DAYS=[
   ["~10:15", "🚆 Skyliner Keisei Ueno → Narita", "Booked (return half). About 41 min to Narita Airport Terminal 2·3, 45 min to Terminal 1. Get off at your airline's terminal.", "b", "Keisei Ueno Station"],
   ["~11:00","Arrive at Narita · check in","Check your airline's terminal (T1, T2 or T3). Domestic check-in usually closes 30–45 min before departure; aim to be there 1½–2 h early. Low-cost airlines weigh bags strictly.","w","Narita Airport"],
   ["13:40","✈ Flight Narita → Kansai (KIX)","About 1½ h. Arrive around 15:15.","b","Narita Airport"],
-  ["~15:30","KIX → Higobashi","Nankai Rapi:t or airport express to Namba, then the Yotsubashi subway line to Higobashi (about 1 h 15 min), or the airport limousine bus.","s","Kansai International Airport"],
+  ["~15:30","KIX → Higobashi","Nankai Rapi:t or airport express to Namba, then the Yotsubashi subway line to Higobashi (about 1 h 15 min), or the airport limousine bus. At Higobashi use the North ticket gate and Exit 3: it leads straight into the hotel.","s","Kansai International Airport"],
   ["~17:00","Check in · APA Hotel Osaka Higobashi Ekimae Tower","","b","APA Hotel Osaka Higobashi Ekimae Tower"],
   ["Eve","Dōtonbori & the Glico sign","Takoyaki, okonomiyaki and kushikatsu. Osaka is Japan's kitchen. Higobashi → Namba is 3 stops on the Yotsubashi line.","s","Dotonbori"]]},
  {id:"d1231",date:"2026-12-31",city:"osaka",title:"Osaka Castle + NYE countdown party",tags:["Booked","NYE"],stops:[
@@ -1398,19 +1439,19 @@ const DAYS=[
   ["10:00","Check out → JR Special Rapid to Kyoto","About 30 min from Osaka Station. Trains are crowded today.","w","Osaka Station"],
   ["11:00","Drop bags · Mitsui Garden Hotel Kyoto Station","","b","Mitsui Garden Hotel Kyoto Station"],
   ["12:00","Lunch near Kyoto Station","","s","Kyoto Station"],
-  ["13:00","City bus to Kinkaku-ji","Bus 101 or 205 from Kyoto Station, about 40 min.","s","Kinkaku-ji"],
+  ["13:00","City bus to Kinkaku-ji","Bus 205 from stop B3 at the Kyoto Station bus terminal (north side, Karasuma exit), about 40 min; get off at Kinkakuji-michi. Less crowded: Karasuma subway to Kitaōji, then bus 204/205 from the Kitaōji bus terminal.","s","Kinkaku-ji"],
   ["13:45","Kinkaku-ji (Golden Pavilion)","The gold-leaf temple reflected in its pond. Allow about 45 min.","s","Kinkaku-ji"],
   ["14:45","Ryōan-ji rock garden","A 20-min walk from Kinkaku-ji. Kyoto's famous zen stone garden. Check the winter closing time.","s","Ryoan-ji"],
   ["16:15","Bus back to Kyoto Station","About 40 min.","s","Kyoto Station"],
   ["Eve","Kyoto Station evening","Ramen Kōji (10th floor) for dinner, the station's grand staircase and Sky Garden, Kyoto Tower lit up.","s","Kyoto Ramen Koji"]],
   note:"Gentle first afternoon in Kyoto. Kiyomizu-dera, Gion and your tea ceremony are tomorrow, on a quieter Monday."},
  {id:"d0104",date:"2027-01-04",city:"kyoto",title:"Arashiyama bamboo · Kiyomizu-dera · tea ceremony",tags:["Booked","Temples","Tea ceremony"],stops:[
-  ["07:30","JR Sagano line Kyoto → Saga-Arashiyama","About 15 min from Kyoto Station, next to your hotel. Suica works.","s","Saga-Arashiyama Station"],
+  ["07:30","JR Sagano line Kyoto → Saga-Arashiyama","About 15 min from Kyoto Station (platforms 31–33, at the far west end of the station: allow 5–10 min to walk there). Suica works.","s","Saga-Arashiyama Station"],
   ["08:00","🎋 Arashiyama Bamboo Grove","Open at all hours. Go early: magical and quiet before about 9:00, packed later. Best photos now.","s","Arashiyama Bamboo Grove"],
   ["08:45","Tenryū-ji temple & garden","A World Heritage zen garden right next to the bamboo.","s","Tenryu-ji"],
   ["10:00","Togetsukyō Bridge & Arashiyama streets","River and mountain views, matcha soft-serve and snacks.","s","Togetsukyo Bridge"],
   ["11:15","Early lunch: yudōfu (tofu hotpot)","Arashiyama's speciality.","s","yudofu Arashiyama"],
-  ["12:15","JR back to Kyoto Station → bus to Kiyomizu","JR Sagano line 15 min, then city bus 206 to Gojōzaka or Kiyomizu-michi (about 15 min) and walk up.","s","Kiyomizu-michi bus stop"],
+  ["12:15","JR back to Kyoto Station → bus to Kiyomizu","JR Sagano line 15 min, then city bus 206 from stop D2 at the Kyoto Station bus terminal to Gojōzaka or Kiyomizu-michi (about 15 min) and walk up.","s","Kiyomizu-michi bus stop"],
   ["13:15","Kiyomizu-dera","The wooden stage over the hill, with views over Kyoto.","s","Kiyomizu-dera"],
   ["14:15","Kiyomizu-zaka & Sannenzaka","Old slopes with tea shops, ceramics and matcha sweets. Be at the tea ceremony 10 min early.","s","Sannenzaka"],
   ["15:00","🍵 Tea ceremony · Kiyomizu-dera","3-chōme-334 Kiyomizu, Higashiyama, on the way up to Kiyomizu-dera temple. Socks without holes, shoes off, no flash photos.","b","3-chome-334 Kiyomizu Higashiyama Kyoto"],
@@ -1427,7 +1468,7 @@ const DAYS=[
   ["Eve","Back to Kyoto","Take the JR Special Rapid (about 50 min from Sannomiya or Motomachi, cheaper), or the Shinkansen again from Shin-Kobe.","s","Motomachi Station Kobe"]],
   note:"5 Jan is a Tuesday. The museum is closed on Mondays and during New Year (28 Dec–3 Jan), so this is the earliest open day in your trip. 6 Jan also works."},
  {id:"d0106",date:"2027-01-06",city:"kyoto",title:"Day trip: Nara 🦌 + Kyoto evening",tags:["Day trip","Nara"],stops:[
-  ["08:30","JR Nara line: Kyoto → Nara","About 45 min on the Miyakoji Rapid from Kyoto Station, near your hotel. IC card (Suica) works.","s","Kyoto Station"],
+  ["08:30","JR Nara line: Kyoto → Nara","About 45 min on the Miyakoji Rapid from Kyoto Station (Nara line, platforms 8–10). IC card (Suica) works. At JR Nara use the East exit and walk up Sanjō-dōri.","s","Kyoto Station"],
   ["09:30","Kōfuku-ji five-storey pagoda","On the way from the station into Nara Park.","s","Kofuku-ji Nara"],
   ["10:00","Nara Park deer","Bow to the deer and they bow back. Buy shika senbei crackers from the stalls, and hold them up high, because the deer can nip.","s","Nara Park"],
   ["10:45","Tōdai-ji Great Buddha (Daibutsu)","One of the world's largest wooden buildings, with a huge bronze Buddha inside. Try squeezing through the hole in the pillar for luck.","s","Todai-ji"],
@@ -1443,7 +1484,7 @@ const DAYS=[
   ["11:15","Sanjūsangen-dō","1,001 golden statues of Kannon. JR back to Kyoto Station + city bus 206/208, or Keihan line to Shichijō.","s","Sanjusangendo"],
   ["13:00","Lunch + Kyoto souvenirs","Kyoto Station has plenty: the Porta underground mall and the Isetan food hall (matcha sweets, yatsuhashi).","s","Kyoto Station Isetan"],
   ["16:00","Collect bags at the hotel","","s","Mitsui Garden Hotel Kyoto Station"],
-  ["~16:30","🚆 JR Haruka Kyoto → KIX","About 75–80 min. Arrive about 18:00, 2 h before the flight.","w","Kyoto Station Haruka"],
+  ["~16:30","🚆 JR Haruka Kyoto → KIX","About 75–80 min. Arrive about 18:00, 2 h before the flight. Haruka usually leaves from platform 30 (far west end) but sometimes 6 or 7: check the departure board.","w","Kyoto Station Haruka"],
   ["20:05","✈ Flight Kansai → Narita","Arrive around 21:35.","b","Kansai International Airport"],
   ["~22:00","Narita Tobu Hotel Airport","Check the last hotel shuttle time. If you've missed it, a taxi takes about 10 min.","b","Narita Tobu Hotel Airport"],
   ["Night","Pack & sleep","Put tax-free purchases in your hand luggage, unopened, for customs tomorrow. Set the alarm for 06:15.","w",""]],
@@ -1465,6 +1506,8 @@ const DAYS=[
 const TODO=[
  ["Register on Visit Japan Web (immigration & customs QR, tax-free QR)","https://vjw-lp.digital.go.jp/en/"],
  ["Locate the sumo show venue and plan the route from Shibuya on 23 Dec"],
+ ["26 Dec, afternoon: check the Odaiba Rainbow Fireworks site for weather cancellation","https://www.tokyo-odaiba.net/rainbow2026/"],
+ ["Optional: book a window table for an early dinner at DECKS / Aqua City Odaiba (26 Dec, ~17:30)"],
  ["Book Shibuya Sky sunset slot for 23 Dec (opens ~25 Nov)","https://www.shibuya-scramble-square.com/sky/"],
  ["Fuji tour 25 Dec: bus leaves 08:00 from Tokyo Mode Gakuen (Cocoon Tower); be there by 07:40",null,true],
  ["Optional: Tokyo Skytree timed tickets (22 Dec)","https://www.tokyo-skytree.jp/"],
@@ -1493,6 +1536,8 @@ const LINKS=[
  ["Cup Noodles Museum",[["ℹ Official site","https://www.cupnoodles-museum.jp/en/yokohama/"]]],
  ["Umeda Sky Building",[["🎟 Kuchu Teien Observatory","https://www.kuchu-teien.com/en/"]]],
  ["Kawasaki Good Times World",[["ℹ Official site","https://kobe-maritime-museum.com/english.html"]]],
+ ["Odaiba Rainbow Fireworks",[["ℹ Official site (check for cancellation)","https://www.tokyo-odaiba.net/rainbow2026/"]]],
+ ["Tokyo Metropolitan Government Building",[["ℹ Observatory hours","https://www.yokoso.metro.tokyo.lg.jp/en/"]]],
  ["JR Haruka Kyoto → KIX",[["🎟 HARUKA One-way Ticket","https://www.westjr.co.jp/global/en/ticket/pass/one_way/haruka/"]]]
 ];
 const linksFor=t=>{const f=LINKS.find(l=>t.includes(l[0]));return f?f[1]:[]};
@@ -1536,7 +1581,7 @@ const FOOD=[
   ["Ramen","Shoyu (soy), shio (salt), miso or rich tonkotsu (pork). Ichiran has private booths.","Shinjuku, any night","ramen Shinjuku"],
   ["Tempura","Crispy battered prawns and vegetables.","Asakusa, 22 Dec","tempura Asakusa"],
   ["Monjayaki","Tokyo's runny savoury pancake, cooked on your table.","Tsukishima or Asakusa","monjayaki Tsukishima"],
-  ["Yakitori","Grilled chicken skewers with a beer.","Omoide Yokocho, 21 Dec or any night","yakitori Omoide Yokocho"],
+  ["Yakitori","Grilled chicken skewers with a beer.","Omoide Yokocho, 28 Dec or any night","yakitori Omoide Yokocho"],
   ["Tonkatsu","Breaded pork cutlet with shredded cabbage.","Shinjuku / Ginza","tonkatsu Shinjuku"],
   ["Chanko-nabe","Sumo wrestlers' hearty hotpot.","Before the sumo show, 23 Dec","chanko nabe Tokyo"],
   ["Hōtō noodles","Thick noodles in miso pumpkin stew, Yamanashi's winter dish.","Fuji trip, 25 Dec (if the tour stops for lunch)","hoto Kawaguchiko"],
@@ -1605,6 +1650,8 @@ const GEO={
 "Tsukiji Outer Market":[35.6655,139.7707],"Ginza Six":[35.6697,139.7640],"Kikyomon Gate Imperial Palace":[35.6810,139.7567],"Imperial Palace Tokyo":[35.6852,139.7528],"Imperial Palace East Gardens":[35.6870,139.7577],"KITTE Marunouchi":[35.6797,139.7649],
 "Yokohama Station":[35.4658,139.6223],"Nissan Global Headquarters Gallery":[35.4625,139.6276],"Cup Noodles Museum Yokohama":[35.4556,139.6386],"Yokohama Red Brick Warehouse":[35.4527,139.6425],"Yokohama Chinatown":[35.4426,139.6458],"Minato Mirai":[35.4564,139.6317],
 "Akihabara":[35.6984,139.7731],"Yanaka Ginza":[35.7277,139.7660],"Odaiba Gundam":[35.6249,139.7756],"Golden Gai Shinjuku":[35.6940,139.7046],
+"Shimbashi Station":[35.6662,139.7584],"Odaiba Statue of Liberty":[35.6277,139.7720],"DECKS Tokyo Beach":[35.6292,139.7757],"Odaiba Marine Park":[35.6302,139.7750],"Tokyo Teleport Station":[35.6272,139.7790],
+"Tokyo Metropolitan Government Building":[35.6896,139.6922],"Omoide Yokocho":[35.6930,139.6996],
 "Kansai International Airport":[34.4320,135.2304],"APA Hotel Osaka Higobashi Ekimae Tower":[34.6895,135.4975],"Dotonbori":[34.6687,135.5013],
 "Osaka Castle":[34.6873,135.5262],"Kuromon Market":[34.6654,135.5066],"soba Umeda":[34.7025,135.4975],"Grand Front Osaka":[34.7046,135.4949],"InterContinental Osaka":[34.7055,135.4936],
 "Sumiyoshi Taisha":[34.6126,135.4930],"Shinsekai Osaka":[34.6525,135.5063],"Umeda Sky Building":[34.7053,135.4898],
@@ -1648,7 +1695,7 @@ const ICONS=[[/^pack/,"🧳"],[/fuji/,"🗻"],[/tobu hotel|holiday inn/,"🏨"],
  [/^rest|sleep|nap|wake/,"🛏️"],[/castle|palace/,"🏯"],[/deer/,"🦌"],[/chinatown|nankinmachi/,"🥟"],[/kobe beef/,"🥩"],[/drink|golden gai|bar/,"🍸"],
  [/lunch|dinner|breakfast|bite|ramen|soba|food/,"🍜"],[/market|shopping|sale|souvenir/,"🛍️"],[/akihabara/,"🎮"],
  [/shrine|temple|-ji|jingu|jingū|taisha|dera|pagoda|torii|tenmang|-dō|happy new year/,"⛩️"],
- [/sky|tower|view|sunset|lights|illumination/,"🌆"],[/museum|gallery/,"🏛️"],[/park|garden|grove|walk|bridge|river|odaiba|harbo/,"🌿"],[/sumo|show|party/,"🎉"]];
+ [/sky|tower|view|sunset|lights|illumination/,"🌆"],[/museum|gallery/,"🏛️"],[/park|garden|grove|walk|bridge|river|odaiba|harbo/,"🌿"],[/sumo|show|party/,"🎉"],[/firework/,"🎆"],[/beach|boardwalk/,"🌊"]];
 function stopIcon(t){const m=t.match(EMO);if(m)return [m[1],t.slice(m[0].length)];const l=t.toLowerCase();for(const [re,e] of ICONS)if(re.test(l))return [e,t];return ["📍",t]}
 function splitText(t){if(!t)return ["",""];const m=t.match(/^(.+?[.!?])\s+(?=[A-Z0-9"(¥~])/s);return m?[m[1],t.slice(m[0].length)]:[t,""]}
 const shortT=t=>{t=t.replace(EMO,"");return t.split(/ · | \(|:/)[0].trim().slice(0,32)};
@@ -1661,9 +1708,9 @@ const KEY={
  d1223:["Sumo show 20:00: arrive 20–30 min early, ticket QR ready","Check travel time Shibuya → sumo venue"],
  d1224:["teamLab 08:30: wear trousers","Dinner 21:00 at Isseki Sancho: be on time","Last train around midnight"],
  d1225:["Bus leaves 08:00 sharp: be at Cocoon Tower by 07:40","Leave the hotel at 07:15 (Ōedo 1 stop + short walk, or taxi)","Warm layers and gloves: much colder at Fuji"],
- d1226:["Palace tour 13:30: bring passports","East Gardens: last chance before New Year closure"],
+ d1226:["Palace tour 13:30: bring passports","East Gardens: last chance before New Year closure","🎆 Fireworks at 19:00 sharp, only ~5 min: be on the beach by 18:30","Check the fireworks site in the afternoon (cancelled only in severe weather)","Go home on the Rinkai line from Tokyo Teleport, not the packed Yurikamome"],
  d1227:["Nissan Gallery: last open day until 2 Jan","Check Cup Noodles Museum year-end hours"],
- d1228:["Monday: many museums closed","Golden Gai bars may charge a cover"],
+ d1228:["Monday: many museums closed","Tochō observatory is free, no booking: go for sunset ~16:35","Golden Gai bars may charge a cover"],
  d1229:["Tax-free shopping needs your passport","Weigh bags tonight for tomorrow's low-cost flight"],
  d1230:["Bring the Skyliner return exchange ticket!","Be at Keisei Ueno ~09:50 to pick a train (very busy day)","Flight 13:40: at Narita by ~11:00","Strict baggage weight limits"],
  d1231:["Party 22:30: smart outfit, over-20s, standing","Many restaurants close early tonight: book dinner","Subway stops at night: walk back or GO taxi"],
@@ -1690,6 +1737,8 @@ const WIKI={
  "Imperial Palace Tokyo":"Tokyo Imperial Palace","Imperial Palace East Gardens":"East Gardens of the Imperial Palace","KITTE Marunouchi":"Tokyo Station",
  "Yokohama Station":"Yokohama Station","Nissan Global Headquarters Gallery":"Nissan","Cup Noodles Museum Yokohama":"Cupnoodles Museum Yokohama","Yokohama Red Brick Warehouse":"Yokohama Red Brick Warehouse",
  "Yokohama Chinatown":"Yokohama Chinatown","Minato Mirai":"Minato Mirai 21","Akihabara":"Akihabara","Yanaka Ginza":"Yanaka Ginza","Odaiba Gundam":"Odaiba","Golden Gai Shinjuku":"Golden Gai",
+ "Shimbashi Station":"Yurikamome","Odaiba Statue of Liberty":"Rainbow Bridge (Tokyo)","DECKS Tokyo Beach":"Odaiba","Odaiba Marine Park":"Odaiba Marine Park","Tokyo Teleport Station":"Tokyo Teleport Station",
+ "Tokyo Metropolitan Government Building":"Tokyo Metropolitan Government Building","Omoide Yokocho":"Omoide Yokochō",
  "Kansai International Airport":"Kansai International Airport","Dotonbori":"Dōtonbori","Osaka Castle":"Osaka Castle","Kuromon Market":"Kuromon Market","soba Umeda":"Toshikoshi soba",
  "Grand Front Osaka":"Grand Front Osaka","InterContinental Osaka":"Grand Front Osaka","Sumiyoshi Taisha":"Sumiyoshi-taisha","Shinsekai Osaka":"Shinsekai","Umeda Sky Building":"Umeda Sky Building",
  "Shinsaibashi-suji":"Shinsaibashi","Osaka Tenmangu":"Osaka Tenmangū","Hozenji Yokocho":"Hōzen-ji","Osaka Station":"Osaka Station",
@@ -1702,7 +1751,7 @@ const WIKI={
  "Nishiki Market":"Nishiki Market","Pontocho Kyoto":"Pontochō","Fushimi Inari Taisha":"Fushimi Inari-taisha","Sanjusangendo":"Sanjūsangen-dō"
 };
 // by stop title (wins over the map query)
-const WIKIT=[["Mt Fuji bus tour","Mount Fuji"],["Sumo show","Sumo"],["Happy New Year","Hatsumōde"],["Suica, eSIM","Suica"],["Late bite","Konbini"],["Early dinner","Chankonabe"],
+const WIKIT=[["Rainbow Fireworks","Fireworks"],["Dessert while","",1],["Mt Fuji bus tour","Mount Fuji"],["Sumo show","Sumo"],["Happy New Year","Hatsumōde"],["Suica, eSIM","Suica"],["Late bite","Konbini"],["Early dinner","Chankonabe"],
  ["Lunch: monjayaki","Monjayaki"],["Christmas Eve dinner","Sushi"],["Long layover","Milan Cathedral"],["Kobe beef lunch","Kobe beef"],["Early lunch: yudōfu","Yudofu"],
  ["Last shopping","Don Quijote (store)"],["Hatsuuri sales","Fukubukuro"],["Toshikoshi soba","Toshikoshi soba"],["Kyoto Station evening","Kyoto Tower"],["Farewell dinner","Pontochō"],
  ["Check in ·","",1],["Check out","",1],["Drop bags","",1],["Collect bags","",1],["Holiday Inn","",1],["Narita Tobu","",1],["Pack","",1],["Wake up","",1],["Sleep in","",1],["Rest at the hotel","",1],["Back to the hotel","",1],["Walk back","",1]];
@@ -1749,27 +1798,110 @@ function renderCards(boxId,DATA,pre,emo){const box=document.getElementById(boxId
 // [route, how, time, cost]
 const PASS_T="Tokyo Subway 72h";
 const TRANSIT={
- d1221:{pass:"Skyliner (booked) + Suica",legs:[["Narita → Keisei Ueno","Skyliner, reserved seat, last stop","41 min","booked"],["Keisei Ueno → hotel","Walk 5–10 min to Ueno-okachimachi, Ōedo line straight to Higashi-shinjuku (no change). Lifts at both stations","35 min","~¥280 each"]]},
- d1222:{pass:PASS_T+" · day 1",legs:[["Hotel → Sensō-ji","Ōedo line straight to Kuramae (no change), walk 10 min","35 min","pass"],["Sensō-ji → Skytree","Walk over the Sumida river","20 min","free"],["Skytree → Asakusa (lunch)","Walk back, or Asakusa line Oshiage → Asakusa (1 stop)","5–20 min","pass"],["Asakusa → Ueno / Ameyoko","Ginza line Asakusa → Ueno","5 min","pass"],["Ueno → hotel","Ōedo line from Ueno-okachimachi, straight to Higashi-shinjuku","25 min","pass"]]},
- d1223:{pass:PASS_T+" · day 2",legs:[["Hotel → Meiji Jingu","Fukutoshin line Higashi-shinjuku → Meiji-jingumae (Harajuku), 3 stops, no change","6 min","pass"],["Harajuku → Shibuya","Walk down Omotesando / Cat Street, or Fukutoshin line 1 stop","20 min walk","free"],["Shibuya → sumo show","Depends on the address on your ticket: in Google Maps choose \"arrive by 19:40\"","","pass if subway"],["Sumo → hotel","Subway (Google Maps) or taxi","","pass"]]},
- d1224:{pass:PASS_T+" · day 3",legs:[["Hotel → teamLab (Azabudai Hills)","Ōedo line 2 stops to Tochōmae, change (same station), Ōedo to Azabu-jūban, walk 8 min","30 min","pass"],["Azabudai → hotel (rest)","Ōedo from Azabu-jūban, change at Tochōmae","25 min","pass"],["Hotel → Roppongi","Ōedo, change at Tochōmae","20 min","pass"],["Roppongi → hotel","Ōedo, change at Tochōmae. Last train ~midnight, else taxi ~15 min","20 min","pass"]]},
- d1225:{pass:"72h pass still valid this morning",legs:[["Hotel → Cocoon Tower (leave 07:15)","Ōedo line 1 stop to Shinjuku-nishiguchi + 5–7 min walk","15 min","pass"],["Tour drop-off → hotel","From Shinjuku: walk 20 min, Ōedo 1 stop from Shinjuku-nishiguchi, or taxi","10–20 min","Suica"]]},
- d1226:{pass:"Suica (pay as you go)",legs:[["Hotel → Tsukiji","Ōedo line, change at Tochōmae, to Tsukijishijo (exit A1)","30 min","~¥280"],["Tsukiji → Ginza","Walk","10–15 min","free"],["Ginza → Kikyō-mon (Palace)","Walk via Hibiya park, or Marunouchi line 1 stop to Tokyo + 10 min walk","20 min","free / ~¥180"],["Tokyo Station → hotel","Marunouchi line to Shinjuku-sanchome, then Fukutoshin 1 stop to Higashi-shinjuku","25 min","~¥260"]]},
- d1227:{pass:"Suica (Yokohama is outside the subway pass)",legs:[["Hotel → Yokohama","Fukutoshin line, through train onto the Tokyu Tōyoko line, get off at Yokohama","45 min","~¥500–600"],["Yokohama Stn → Minato Mirai","Walk along the waterfront, or Minatomirai line","15 min","free"],["Minato Mirai → Red Brick → Chinatown","All on foot by the sea","15–20 min each","free"],["Chinatown → hotel","Motomachi-Chūkagai: through train onto the Fukutoshin line (check it stops at Higashi-shinjuku)","55 min","~¥600–700"]]},
- d1228:{pass:"Suica (mostly JR today)",legs:[["Hotel → Akihabara","Ōedo line straight to Shin-okachimachi, walk 10 min","30 min","~¥280"],["Akihabara → Yanaka","JR Yamanote line to Nippori (4 stops), walk 5 min","15 min","~¥170"],["Yanaka → Odaiba","JR Yamanote Nippori → Shimbashi, then Yurikamome to Daiba","45 min","~¥550"],["Odaiba → Golden Gai","Rinkai line from Tokyo Teleport, many trains run straight to Shinjuku","30 min","~¥500"],["Golden Gai → hotel","Walk","10 min","free"]]},
- d1229:{pass:"Suica",legs:[["Hotel → Ameyoko","Ōedo line straight to Ueno-okachimachi; Ameyoko is right there","25 min","~¥280"],["Ueno → Shinjuku shopping","Ōedo line back, or JR Yamanote Ueno → Shinjuku","25 min","~¥210–280"],["Shinjuku → hotel","Walk from Kabukichō / east side","10–15 min","free"]]},
- d1230:{pass:"Skyliner (booked) + Suica in Osaka",legs:[["Hotel → Keisei Ueno (leave 09:15)","Ōedo line straight to Ueno-okachimachi (no change) + 5–10 min walk","35 min","~¥280 each"],["Keisei Ueno → Narita","Skyliner: swap the return exchange ticket first, train ~10:00–10:30","41–45 min","booked"],["KIX → Higobashi (hotel)","Nankai airport express to Namba, Yotsubashi line 3 stops to Higobashi","~1 h 15","~¥1,200"],["Hotel → Dōtonbori","Yotsubashi line Higobashi → Namba (3 stops), walk 5 min","10 min","~¥190"]]},
- d1231:{pass:"Suica",legs:[["Hotel → Osaka Castle","Yotsubashi line 1 stop to Hommachi, Chūō line to Tanimachi 4-chōme, walk 10 min","25 min","~¥240"],["Castle → Kuromon","Osaka Metro via Tanimachi line, 1 change (follow Google Maps), or taxi","20 min","~¥240"],["Kuromon → hotel (rest)","Walk to Namba, Yotsubashi line to Higobashi","20 min","~¥190"],["Hotel → Umeda / party","Yotsubashi line 1 stop to Nishi-Umeda + 10 min walk, or walk 25 min","15–25 min","~¥190"],["Party → hotel (~01:00)","Walk 25–30 min or GO taxi","","free / taxi"]]},
- d0101:{pass:"Suica (Nankai & Hankai tram aren't on Osaka passes)",legs:[["Hotel → Sumiyoshi Taisha","Yotsubashi line to Namba, then Nankai main line (local) to Sumiyoshitaisha. Very crowded today","35 min","~¥450–500"],["Sumiyoshi → Shinsekai","Hankai tram (Uemachi line) to Ebisuchō, a fun old tram","25 min","~¥230"],["Shinsekai → Umeda Sky","Midōsuji line Dōbutsuen-mae → Umeda, walk 10 min","20 min","~¥290"],["Umeda → hotel","Walk 20 min, or Yotsubashi line Nishi-Umeda → Higobashi","10–20 min","~¥190"]]},
- d0102:{pass:"Enjoy Eco Card (¥620 today, Saturday): 4+ rides",legs:[["Hotel → Shinsaibashi","Yotsubashi line 2 stops to Yotsubashi, walk 5–8 min","15 min","pass"],["Shinsaibashi → Tenmangū","Sakaisuji line Nagahoribashi → Minami-morimachi","15 min","pass"],["Tenjinbashisuji → Hōzenji (Namba)","Sakaisuji line to Nippombashi, walk 10 min","20 min","pass"],["Namba → hotel","Yotsubashi line Namba → Higobashi","10 min","pass"]]},
- d0103:{pass:"Suica (JR + Kyoto city bus)",legs:[["Hotel → Osaka Station","Yotsubashi line 1 stop to Nishi-Umeda, then 5–10 min walk underground to JR Osaka (or walk 15 min, flat)","15 min","~¥190"],["Osaka → Kyoto","JR Special Rapid (shinkaisoku), unreserved","30 min","~¥580"],["Kyoto Stn → Kinkaku-ji","City bus 101 or 205 (crowded), or taxi","40 min","¥230 · taxi ~¥2,500"],["Kinkaku-ji → Ryōan-ji","Walk","20 min","free"],["Ryōan-ji → Kyoto Stn","City bus 50, or taxi","40 min","¥230"]]},
- d0104:{pass:"Suica",legs:[["Hotel → Arashiyama","JR Sagano line Kyoto → Saga-Arashiyama","15 min","~¥240"],["Arashiyama → Kiyomizu","JR back to Kyoto, then city bus 206 (or taxi ~¥1,500 from Kyoto Stn)","45 min","~¥470"],["Gion → hotel","City bus 206, or taxi","25 min","¥230 · taxi ~¥1,500"]]},
- d0105:{pass:"Shinkansen (booked) + Suica",legs:[["Hotel → Kyoto Stn Shinkansen gates","Walk","5 min","free"],["Kyoto → Shin-Kobe","Nozomi 5 at 08:47","27 min","booked"],["Shin-Kobe → Meriken Park","Subway to Sannomiya, Kaigan line to Minato-motomachi + 5 min walk","20 min","~¥400"],["Kobe → Kyoto","JR Special Rapid from Motomachi or Sannomiya, unreserved","55 min","~¥1,100"]]},
- d0106:{pass:"Suica",legs:[["Hotel → Nara","JR Nara line (Miyakoji Rapid) from Kyoto Station","45 min","~¥720"],["Around Nara","All on foot: station → Kōfuku-ji → park → Tōdai-ji → Kasuga → Naramachi","",""],["Nara → Kyoto","JR Nara line back","45 min","~¥720"],["Kyoto Stn → Nishiki / Pontochō","Subway Karasuma line to Shijō + 10 min walk","15 min","~¥220"],["Pontochō → hotel","Keihan line Gion-Shijō → Shichijō + walk, or taxi","20 min","~¥220 · taxi ~¥1,500"]]},
- d0107:{pass:"Suica + HARUKA One-way Ticket",legs:[["Hotel → Fushimi Inari","JR Nara line 2 stops to Inari","5 min","~¥150"],["Inari → Sanjūsangen-dō","Keihan line Fushimi-Inari → Shichijō, walk 5 min","15 min","~¥220"],["Sanjūsangen-dō → Kyoto Stn","Walk 15 min or bus 206/208","15 min","free / ¥230"],["Kyoto → KIX","JR Haruka with the HARUKA One-way Ticket","75–80 min","¥2,700"],["Narita → hotel","Narita Tobu shuttle bus, or taxi","10 min","free / taxi"]]},
- d0108:{pass:"Hotel shuttles",legs:[["Hotel → Narita (06:45)","Narita Tobu shuttle bus","10 min","free"],["Malpensa → hotel","Holiday Inn Express shuttle (check the last run)","10 min",""]]}
+ d1221:{pass:"Skyliner (booked) + Suica",legs:[
+  ["Narita → Keisei Ueno","Skyliner, reserved seat. Stay on to the last stop","41 min","booked","Keisei Ueno: Main Exit (east side, to the left of the ticket gates)"],
+  ["Keisei Ueno → hotel","Walk 5–10 min south along Chūō-dōri to Ueno-okachimachi, then Ōedo line straight to Higashi-shinjuku (no change). Lifts at both stations","35 min","~¥280 each","Higashi-shinjuku: Exit A1, the hotel is right outside (Tully's Coffee on the ground floor)"]]},
+ d1222:{pass:PASS_T+" · day 1",legs:[
+  ["Hotel → Sensō-ji","Ōedo line to Ueno-okachimachi (no change), follow the underground passage to Ueno-hirokoji, then Ginza line 4 stops to Asakusa (last stop)","35 min","pass","Asakusa: Exit 1 → Kaminarimon gate in 1 min"],
+  ["Sensō-ji → Skytree","Walk over the Sumida river (Azuma-bashi bridge)","20 min","free",""],
+  ["Skytree → Asakusa (lunch)","Walk back the same way","20 min","free",""],
+  ["Asakusa → Ameyoko","Ginza line Asakusa → Ueno-hirokoji, 4 stops","8 min","pass","Ueno-hirokoji: follow the アメ横 (Ameyoko) signs; the market runs under the JR tracks, 2–3 min east"],
+  ["Ameyoko → hotel","Ōedo line from Ueno-okachimachi (same underground complex as Ueno-hirokoji), straight to Higashi-shinjuku","25 min","pass","Higashi-shinjuku: Exit A1"]]},
+ d1223:{pass:PASS_T+" · day 2",legs:[
+  ["Hotel → Meiji Jingu","Fukutoshin line Higashi-shinjuku → Meiji-jingumae, 3 stops, no change","6 min","pass","Meiji-jingumae: Exit 2 → shrine's south gate in 1–3 min"],
+  ["Harajuku → Shibuya","Walk down Omotesando / Cat Street, or Fukutoshin line 1 stop","20 min walk","free","Shibuya (if by train): follow Hachikō Exit signs for the crossing"],
+  ["Shibuya → sumo show","Depends on the address on your ticket: in Google Maps choose \"arrive by 19:40\"","","pass if subway","Google Maps names the exit: tap the walking step"],
+  ["Sumo → hotel","Subway (Google Maps) or taxi","","pass","Higashi-shinjuku: Exit A1"]]},
+ d1224:{pass:PASS_T+" · day 3",legs:[
+  ["Hotel → teamLab (Azabudai Hills)","Ōedo line 2 stops to Tochōmae, change (same station, other platform), Ōedo to Roppongi","35 min","pass","Roppongi: Exit 5, then 10 min walk to Azabudai Hills (teamLab is on B1)"],
+  ["Azabudai → hotel (rest)","Walk back to Roppongi, Ōedo line, change at Tochōmae","30 min","pass","Higashi-shinjuku: Exit A1"],
+  ["Hotel → Roppongi","Ōedo line, change at Tochōmae","20 min","pass","Roppongi: Exit 3 → Roppongi Hills in 6 min"],
+  ["Roppongi → hotel","Ōedo line, change at Tochōmae. Last train ~midnight, else taxi ~15 min","20 min","pass",""]]},
+ d1225:{pass:"72h pass still valid this morning",legs:[
+  ["Hotel → Cocoon Tower (leave 07:15)","Ōedo line 1 stop to Shinjuku-nishiguchi + 5–7 min walk","15 min","pass","Follow signs for the West Exit (西口) bus terminal; the cocoon-shaped tower is just across it"],
+  ["Tour drop-off → hotel","From Shinjuku: walk 20 min, Ōedo line 1 stop from Shinjuku-nishiguchi, or taxi","10–20 min","Suica","Higashi-shinjuku: Exit A1"]]},
+ d1226:{pass:"Suica (pay as you go)",legs:[
+  ["Hotel → Tsukiji","Ōedo line the \"long way round\" towards Iidabashi / Ryōgoku, straight to Tsukijishijō with no change (or change at Tochōmae, a few min faster)","30 min","~¥280","Tsukijishijō: Exit A1 → the outer market in 2 min"],
+  ["Tsukiji → Ginza","Walk","10–15 min","free",""],
+  ["Ginza → Kikyō-mon (Palace)","Walk via Hibiya Park","20 min","free",""],
+  ["East Gardens → Tokyo Station","Walk out the Ōte-mon gate, straight to the Marunouchi side","10 min","free","Marunouchi Central exit for the red-brick façade photo"],
+  ["Tokyo Station → Shimbashi","JR Yamanote or Keihin-Tōhoku line, 2 stops","4 min","~¥150","Shimbashi: follow the blue ゆりかもめ Yurikamome signs (Shiodome side, up the stairs)"],
+  ["Shimbashi → Odaiba","Yurikamome to Odaiba-kaihinkōen (U06). Sit in the front car for the Rainbow Bridge loop","15 min","~¥330","Odaiba-kaihinkōen: one exit, walk 3 min to DECKS and the beach"],
+  ["Odaiba → hotel (after the fireworks)","Walk to Tokyo Teleport, Rinkai line: many trains run straight through to JR Shinjuku (if yours ends at Ōsaki, change there to a Shinjuku train). Then Ōedo line 1 stop from Shinjuku-nishiguchi, or walk 15 min","45 min","~¥700","Tokyo Teleport is 5–10 min from DECKS; at Shinjuku follow signs for the Ōedo line or the East Exit"]]},
+ d1227:{pass:"Suica (Yokohama is outside the subway pass)",legs:[
+  ["Hotel → Yokohama","Fukutoshin line, through train onto the Tokyu Tōyoko line, get off at Yokohama","45 min","~¥500–600","Yokohama: East Exit (東口), Nissan Gallery is 7 min"],
+  ["Yokohama Stn → Minato Mirai","Walk along the waterfront, or Minatomirai line","15 min","free",""],
+  ["Minato Mirai → Red Brick → Chinatown","All on foot by the sea","15–20 min each","free",""],
+  ["Chinatown → hotel","Motomachi-Chūkagai: through train onto the Fukutoshin line (check it stops at Higashi-shinjuku)","55 min","~¥600–700","Higashi-shinjuku: Exit A1"]]},
+ d1228:{pass:"Suica (mostly JR today)",legs:[
+  ["Hotel → Akihabara","Ōedo line straight to Shin-okachimachi, walk 10 min south","30 min","~¥280","Follow signs for Akihabara / Chūō-dōri"],
+  ["Akihabara → Yanaka","JR Yamanote line to Nippori (4 stops)","15 min","~¥170","Nippori: West Exit (西口), 5 min to the Yūyake Dandan steps at the top of Yanaka Ginza"],
+  ["Yanaka → Tochō (sunset)","JR Yamanote line Nippori → Shinjuku","25 min","~¥210","Shinjuku: West Exit, then 10 min along the underground walkway to the Tokyo Metropolitan Government Building (No. 1 building, 45F)"],
+  ["Tochō → Omoide Yokocho → Golden Gai","Walk back towards the station; Golden Gai is on the east side","10 + 15 min","free",""],
+  ["Golden Gai → hotel","Walk","10 min","free",""]]},
+ d1229:{pass:"Suica",legs:[
+  ["Hotel → Ameyoko","Ōedo line straight to Ueno-okachimachi; Ameyoko is right there","25 min","~¥280","Follow the アメ横 (Ameyoko) signs"],
+  ["Ueno → Shinjuku shopping","Ōedo line back, or JR Yamanote Ueno → Shinjuku","25 min","~¥210–280","JR Shinjuku: East Exit for Don Quijote, Uniqlo and drugstores"],
+  ["Shinjuku → hotel","Walk from Kabukichō / east side","10–15 min","free",""]]},
+ d1230:{pass:"Skyliner (booked) + Suica in Osaka",legs:[
+  ["Hotel → Keisei Ueno (leave 09:15)","Ōedo line straight to Ueno-okachimachi (no change) + 5–10 min walk north along Chūō-dōri","35 min","~¥280 each","Use the exits with a lift (エレベーター sign)"],
+  ["Keisei Ueno → Narita","Skyliner: swap the return exchange ticket first, train ~10:00–10:30","41–45 min","booked","Get off at your airline's terminal (T1, or T2·3)"],
+  ["KIX → Higobashi (hotel)","Nankai airport express to Namba, walk 5–10 min underground to the Yotsubashi line, 3 stops to Higobashi","~1 h 15","~¥1,200","Higobashi: North ticket gate → Exit 3, directly into the hotel"],
+  ["Hotel → Dōtonbori","Yotsubashi line Higobashi → Namba (3 stops)","10 min","~¥190","Namba: follow signs for Exit 14, then 3 min north to the Glico sign"]]},
+ d1231:{pass:"Suica",legs:[
+  ["Hotel → Osaka Castle","Yotsubashi line 1 stop to Hommachi, change to the Chūō line 2 stops to Tanimachi 4-chōme","25 min","~¥240","Tanimachi 4-chōme: Exit 9, walk 10–15 min to the Ōte-mon gate"],
+  ["Castle → Kuromon","Tanimachi line to Tanimachi 9-chōme, change to the Sennichimae line 1 stop to Nippombashi","20 min","~¥240","Nippombashi: Exit 10 → Kuromon Market in 2–4 min"],
+  ["Kuromon → hotel (rest)","Walk to Namba (8 min), Yotsubashi line to Higobashi","20 min","~¥190","Higobashi: Exit 3"],
+  ["Hotel → Umeda / party","Yotsubashi line 1 stop to Nishi-Umeda + 10 min walk, or walk 25 min","15–25 min","~¥190","Follow underground signs for JR Osaka / Grand Front Osaka"],
+  ["Party → hotel (~01:00)","Walk 25–30 min or GO taxi","","free / taxi",""]]},
+ d0101:{pass:"Suica (Nankai & Hankai tram aren't on Osaka passes)",legs:[
+  ["Hotel → Sumiyoshi Taisha","Yotsubashi line to Namba, walk to Nankai Namba, Nankai main line (local) to Sumiyoshitaisha. Very crowded today","35 min","~¥450–500","Sumiyoshitaisha: East exit, 3 min to the arched bridge"],
+  ["Sumiyoshi → Shinsekai","Hankai tram from in front of the shrine to Ebisuchō, a fun old tram","25 min","~¥230","Ebisuchō: the Tsūtenkaku shopping street starts right there"],
+  ["Shinsekai → Umeda Sky","Midōsuji line Dōbutsuen-mae → Umeda","20 min","~¥290","Umeda: follow signs for the North Gate / Umeda Sky Building, 10 min walk"],
+  ["Umeda → hotel","Walk 20 min, or Yotsubashi line Nishi-Umeda → Higobashi","10–20 min","~¥190","Higobashi: Exit 3"]]},
+ d0102:{pass:"Enjoy Eco Card (¥620 today, Saturday): 4+ rides",legs:[
+  ["Hotel → Shinsaibashi","Yotsubashi line 2 stops to Yotsubashi, walk 5–8 min east","15 min","pass","Follow signs for Shinsaibashi-suji (心斎橋筋)"],
+  ["Shinsaibashi → Tenmangū","Sakaisuji line Nagahoribashi → Minami-morimachi","15 min","pass","Follow signs for Tenjinbashisuji shopping street / Osaka Tenmangū"],
+  ["Tenjinbashisuji → Hōzenji (Namba)","Sakaisuji line to Nippombashi, walk 10 min","20 min","pass","Nippombashi: Exit 2 (Dōtonbori side)"],
+  ["Namba → hotel","Yotsubashi line Namba → Higobashi","10 min","pass","Higobashi: Exit 3"]]},
+ d0103:{pass:"Suica (JR + Kyoto city bus)",legs:[
+  ["Hotel → Osaka Station","Yotsubashi line 1 stop to Nishi-Umeda, then 5–10 min walk underground to JR Osaka (or walk 15 min, flat)","15 min","~¥190","Follow the JR線 signs to the JR Osaka ticket gates"],
+  ["Osaka → Kyoto","JR Special Rapid (新快速), unreserved: check the board for Kyoto","30 min","~¥580","Kyoto: Central exit (中央口, Karasuma side); the hotel is 3 min east (or Porta underground exit A1)"],
+  ["Kyoto Stn → Kinkaku-ji","City bus 205 (crowded), or taxi","40 min","¥230 · taxi ~¥2,500","Bus terminal in front of the Central exit: stop B3; get off at Kinkakuji-michi"],
+  ["Kinkaku-ji → Ryōan-ji","Walk","20 min","free",""],
+  ["Ryōan-ji → Kyoto Stn","City bus 50, or taxi","40 min","¥230",""]]},
+ d0104:{pass:"Suica",legs:[
+  ["Hotel → Arashiyama","JR Sagano line Kyoto → Saga-Arashiyama","15 min","~¥240","Kyoto: platforms 31–33 (far west end). Saga-Arashiyama: South exit, 10 min to Tenryū-ji and the bamboo"],
+  ["Arashiyama → Kiyomizu","JR back to Kyoto, then city bus 206 (or taxi ~¥1,500 from Kyoto Stn)","45 min","~¥470","Bus terminal stop D2; get off at Gojōzaka or Kiyomizu-michi"],
+  ["Gion → hotel","City bus 206, or taxi","25 min","¥230 · taxi ~¥1,500",""]]},
+ d0105:{pass:"Shinkansen (booked) + Suica",legs:[
+  ["Hotel → Kyoto Stn Shinkansen gates","Walk through the station to the south side","5–10 min","free","Shinkansen gates (新幹線): Central or Hachijō side"],
+  ["Kyoto → Shin-Kobe","Nozomi 5 at 08:47","27 min","booked",""],
+  ["Shin-Kobe → Meriken Park","Subway to Sannomiya, short walk to the Kaigan line, 2 stops to Minato-motomachi","20 min","~¥400","Follow signs for Meriken Park, 5 min"],
+  ["Kobe → Kyoto","JR Special Rapid from Motomachi or Sannomiya, unreserved","55 min","~¥1,100",""]]},
+ d0106:{pass:"Suica",legs:[
+  ["Hotel → Nara","JR Nara line (Miyakoji Rapid) from Kyoto Station","45 min","~¥720","Kyoto: platforms 8–10. JR Nara: East exit, walk up Sanjō-dōri"],
+  ["Around Nara","All on foot: station → Kōfuku-ji → park → Tōdai-ji → Kasuga → Naramachi","","",""],
+  ["Nara → Kyoto","JR Nara line back","45 min","~¥720",""],
+  ["Kyoto Stn → Nishiki / Pontochō","Subway Karasuma line 2 stops to Shijō + 5 min walk","15 min","~¥220","Shijō: walk the underground passage east to Exit 16 (signed Nishiki Market / Daimaru)"],
+  ["Pontochō → hotel","Keihan line Gion-Shijō → Shichijō + walk, or taxi","20 min","~¥220 · taxi ~¥1,500",""]]},
+ d0107:{pass:"Suica + HARUKA One-way Ticket",legs:[
+  ["Hotel → Fushimi Inari","JR Nara line 2 stops to Inari","5 min","~¥150","Inari: the big torii is right across the road"],
+  ["Inari → Sanjūsangen-dō","Keihan line Fushimi-Inari → Shichijō, walk 5 min","15 min","~¥220",""],
+  ["Sanjūsangen-dō → Kyoto Stn","Walk 15 min or bus 206/208","15 min","free / ¥230",""],
+  ["Kyoto → KIX","JR Haruka with the HARUKA One-way Ticket","75–80 min","¥2,700","Kyoto: usually platform 30 (far west end); check the board"],
+  ["Narita → hotel","Narita Tobu shuttle bus, or taxi","10 min","free / taxi",""]]},
+ d0108:{pass:"Hotel shuttles",legs:[["Hotel → Narita (06:45)","Narita Tobu shuttle bus","10 min","free",""],["Malpensa → hotel","Holiday Inn Express shuttle (check the last run)","10 min","",""]]}
 };
-const goBox=t=>`<div class="go"><div class="goh"><b>🚇 Getting around</b><span class="gopass">${esc(t.pass)}</span></div><ul>${t.legs.map(l=>`<li><b>${esc(l[0])}</b><span>${esc(l[1])}</span>${(l[2]||l[3])?`<em>${[l[2],l[3]].filter(Boolean).map(x=>x==="pass"?"🎫 pass":x==="booked"?"✓ booked":esc(x)).join(" · ")}</em>`:""}</li>`).join("")}</ul></div>`;
+// line colours + letters, as on the station signs
+const LN=[["Ōedo","E","#B6007A"],["Fukutoshin","F","#9C5E31"],["Ginza line","G","#F39700"],["Marunouchi line","M","#E60012"],["Yamanote","JY","#80C241"],["Keihin-Tōhoku","JK","#00B2E5"],
+ ["Yurikamome","U","#1A9AD5"],["Rinkai","R","#00418E"],["Tōyoko","TY","#DA0442"],["Minatomirai line","MM","#09357F"],["Skyliner","KS","#1E50A2"],
+ ["Yotsubashi","Y","#0078BA"],["Midōsuji","M","#E5171F"],["Chūō line","C","#019A66"],["Tanimachi line","T","#522886"],["Sakaisuji","K","#814721"],["Sennichimae","S","#E44D93"],
+ ["Nankai","NK","#F08300"],["Hankai tram","HN","#2E8B57"],["Special Rapid","A","#0072BC"],["Karasuma line","K","#2E9E4F"],["Keihan","KH","#00744A"],["Sagano","E","#8E5EA2"],["Nara line","D","#8B5E3C"],
+ ["Haruka","JR","#2E5AAC"],["Kaigan line","K","#0091DA"],["Nozomi","JR","#1E50A2"]];
+const LRE=new RegExp(LN.map(l=>l[0]).join("|"),"g");
+const lineChips=h=>h.replace(LRE,m=>{const l=LN.find(x=>x[0]===m);return `<span class="ln" style="--lc:${l[2]}"><i>${l[1]}</i>${m}</span>`}).replace(/\b([Bb]us) (\d{2,3}(?:\/\d{2,3})?)/g,'<span class="ln bus"><i>🚌</i>$1 $2</span>');
+const goBox=t=>`<div class="go"><div class="goh"><b>🚇 Getting around</b><span class="gopass">${esc(t.pass)}</span></div><ul>${t.legs.map(l=>`<li><b>${esc(l[0])}</b><span>${lineChips(esc(l[1]))}${l[4]?`<span class="exitl">🚪 ${lineChips(esc(l[4]))}</span>`:""}</span>${(l[2]||l[3])?`<em>${[l[2],l[3]].filter(Boolean).map(x=>x==="pass"?"🎫 pass":x==="booked"?"✓ booked":esc(x)).join(" · ")}</em>`:""}</li>`).join("")}</ul></div>`;
 function render(){
   const box=document.getElementById("days");box.innerHTML="";
   DAYS.forEach(d=>{
@@ -1895,7 +2027,7 @@ render();
 // trip overview map (lazy)
 document.getElementById("tripmapbox").addEventListener("toggle",e=>{const el=document.getElementById("tripmap");if(!e.target.open)return;if(el._m){el._m.invalidateSize();return}
   if(typeof L==="undefined")return;const m=L.map(el,{scrollWheelZoom:false});const tl=L.tileLayer(TILE,{attribution:ATTR,maxZoom:19});tl.on("tileerror",()=>{if(m._fb)return;fallbackBg(m);m.eachLayer(l=>{if(l._lbl)l.bindTooltip(l._lbl,{permanent:true,direction:"right",offset:[12,0],className:"lbl"}).openTooltip()})});tl.addTo(m);el._m=m;
-  const P=[["E Hotel Higashi Shinjuku","H","Tokyo hotel · 21–30 Dec","tokyo"],["Narita International Airport","✈","Narita · arrive 21 Dec, leave 8 Jan","travel"],["Tokyo Mode Gakuen Cocoon Tower","🗻","Fuji bus tour start · 25 Dec","tokyo"],["Yokohama Chinatown","Y","Yokohama day · 27 Dec","tokyo"],
+  const P=[["E Hotel Higashi Shinjuku","H","Tokyo hotel · 21–30 Dec","tokyo"],["Narita International Airport","✈","Narita · arrive 21 Dec, leave 8 Jan","travel"],["Tokyo Mode Gakuen Cocoon Tower","🗻","Fuji bus tour start · 25 Dec","tokyo"],["Yokohama Chinatown","Y","Yokohama day · 27 Dec","tokyo"],["Odaiba Marine Park","🎆","Odaiba fireworks · 26 Dec, 19:00","tokyo"],
    ["Kansai International Airport","✈","Kansai airport · 30 Dec / 7 Jan","travel"],["APA Hotel Osaka Higobashi Ekimae Tower","H","Osaka hotel · 30 Dec–3 Jan","osaka"],["InterContinental Osaka","🥂","NYE party · 31 Dec","osaka"],
    ["Mitsui Garden Hotel Kyoto Station","H","Kyoto hotel · 3–7 Jan","kyoto"],["Kawasaki Good Times World Kobe","K","Kobe day · 5 Jan","kyoto"],["Todai-ji","N","Nara day · 6 Jan","kyoto"],["Narita Tobu Hotel Airport","H","Narita hotel · 7–8 Jan","travel"]];
   const route=["Narita International Airport","E Hotel Higashi Shinjuku","Narita International Airport","Kansai International Airport","APA Hotel Osaka Higobashi Ekimae Tower","Mitsui Garden Hotel Kyoto Station","Kansai International Airport","Narita Tobu Hotel Airport"].map(q=>GEO[q]);
