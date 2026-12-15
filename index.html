@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Japan ♡">
 <meta name="theme-color" content="#1d2340">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
 <title>Mine &amp; Carmine’s Honeymoon in Japan</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
@@ -185,8 +186,8 @@ h4.fh{margin:16px 0 4px;font-size:15px}
 .fab{background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 16px;font:inherit;font-weight:700;box-shadow:0 6px 18px rgba(200,56,31,.35);cursor:pointer}
 @media (max-width:680px){.calc{grid-template-columns:1fr}.swap{display:none}}
 @media (max-width:680px){
-  .tabs{display:grid!important;grid-template-columns:repeat(6,1fr);gap:3px!important}
-  .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px!important;font-size:10.5px!important;border-radius:12px!important}
+  .tabs{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px!important}
+  .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0!important;font-size:9.5px!important;border-radius:12px!important;letter-spacing:-.01em;overflow:hidden}
   .tabs .ti{font-size:18px;line-height:1}
 }
 .seg{min-width:0;overflow:hidden}
@@ -358,6 +359,71 @@ details.extra .daynote{margin-top:4px}
 .homest b.c{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
 .jp{display:inline-block;background:#f3eee3;border-radius:6px;padding:0 6px;font-weight:700}
 @media (max-width:680px){.homest{grid-template-columns:1fr}}
+/* ===== now bar, weather, skip/move, photos, dialogs, SOS, expenses, memories, offline ===== */
+.sub{font-size:13px;color:var(--muted)}
+.nowbar{background:var(--ink);color:#fff;border-radius:16px;padding:14px 16px;margin:12px 0;box-shadow:0 6px 18px rgba(29,35,64,.18)}
+.nowbar .nowh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.nowbar .nowh b{font-family:"Shippori Mincho",serif;font-size:19px}
+.nowbar .nowh span b{font-family:inherit;font-size:inherit}
+.nowbar .nowrow{font-size:14px;margin-top:6px}
+.nowbar .nowrow em{font-style:normal;background:var(--red);border-radius:999px;padding:1px 9px;font-size:12px;margin-left:4px;white-space:nowrap}
+.nowbtns{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.nowbar .mapbtn{border-color:rgba(255,255,255,.25)}
+.wx{font-size:12.5px;color:var(--muted);margin-top:2px}.wx b{color:var(--ink)}
+.badge.sk{background:#ece9e1;color:#6b6a75}
+.tl .stop.skipped .what{opacity:.5}.tl .stop.skipped .st b{text-decoration:line-through}.tl .stop.skipped .ico{filter:grayscale(1);opacity:.5}
+.morebtn.act{text-decoration:none;border:1px dashed var(--line);border-radius:999px;padding:1px 9px}
+.movesel{font:inherit;font-size:12.5px;max-width:100%;border:1px solid var(--line);border-radius:8px;padding:3px 6px;background:#fffefb;color:var(--ink)}
+.myph{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px;font-size:14px}
+.phgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px;margin:8px 0}
+.phgrid:empty{display:none}
+.phgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:pointer;display:block}
+.myph label.mapbtn{display:inline-block;margin-top:4px}
+.dlg{border:0;border-radius:18px;padding:22px 18px 16px;max-width:min(560px,94vw);width:100%;max-height:90vh;overflow:auto;background:var(--card);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.dlg::backdrop{background:rgba(20,22,40,.55)}
+.dlgx{position:absolute;right:8px;top:6px;border:0;background:none;font-size:20px;cursor:pointer;color:var(--muted);padding:6px}
+.dlgimg{width:100%;max-height:70vh;object-fit:contain;border-radius:10px;display:block}
+.taxijp{font-size:clamp(30px,9vw,46px);font-weight:700;line-height:1.25;margin:6px 0;outline:none}
+.taxiaddr{font-size:20px;line-height:1.4;min-height:1.4em;outline:none;border-bottom:1px dashed var(--line);padding-bottom:4px}
+.taxiaddr:empty::before{content:attr(data-ph);color:var(--muted);font-size:14px}
+.taxiph{font-size:24px;margin:14px 0 2px;color:var(--red);font-weight:700}
+.sos h3{margin-top:0}
+.sosgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}
+.sosbig{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:#fff;background:var(--red);border-radius:14px;padding:12px 6px;font-size:13px;text-align:center;line-height:1.3}
+.sosbig b{font-size:26px;font-family:"Shippori Mincho",serif}
+.sosbig.g{background:var(--ink)}.sosbig.g b{font-size:16px;font-family:inherit}
+.sosf{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.sosf label{font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.sosf input{font:inherit;font-size:14px;padding:6px 9px;border:1px solid var(--line);border-radius:8px;background:#fffefb;color:var(--ink)}
+.jpph{font-size:14px;line-height:2}
+@media (max-width:680px){.sosgrid{grid-template-columns:1fr 1fr}.sosbig.g{grid-column:1/-1}.sosf{grid-template-columns:1fr}}
+.expf{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.expf input,.expf select{font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:#fffefb;color:var(--ink);min-width:0}
+.expf #ex-a{width:110px}.expf #ex-w{flex:1 1 200px}
+.extot{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 4px}.extot b{font-family:"Shippori Mincho",serif;font-size:28px}.extot span{color:var(--muted)}
+.exchips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.exchip{font-size:12.5px;background:#f3eee3;border-radius:999px;padding:3px 10px}
+.exday{margin-top:14px}.exdh{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding-bottom:3px;font-size:14px}.exdh span{color:var(--muted)}
+.exrow{display:grid;grid-template-columns:1fr auto auto 26px;gap:8px;align-items:center;font-size:14px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.exrow .n{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}.exrow small{color:var(--muted)}
+.exrow button{border:0;background:none;color:var(--muted);cursor:pointer;font-size:14px}
+.memstats{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.memstats div{flex:1;min-width:90px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center;font-size:12.5px;color:var(--muted)}
+.memstats b{display:block;font-family:"Shippori Mincho",serif;font-size:22px;color:var(--ink)}
+.memday{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;break-inside:avoid}
+.memdh{border-left:4px solid var(--cc);padding-left:10px}.memdh b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}.memdh h3{margin:2px 0 0;font-family:"Shippori Mincho",serif}
+.memph{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin:10px 0}.memph img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;display:block}
+.memnote{white-space:pre-wrap;font-size:15px;background:#f3eee3;border-radius:10px;padding:10px 12px}
+.memst{columns:2;font-size:13.5px;color:#3d3f52;padding-left:4px;list-style:none;margin:8px 0 0}
+@media (max-width:680px){.memst{columns:1}}
+.offpill{position:fixed;left:50%;transform:translateX(-50%);top:calc(8px + env(safe-area-inset-top));z-index:30;background:var(--ink);color:#fff;border-radius:999px;padding:6px 14px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.syncpaste{width:100%;min-height:60px;margin-top:8px;border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-size:12px;background:#fffefb}
+@media print{
+  body.printmem .wrap>*:not(#view-memories){display:none!important}
+  body.printmem #view-memories{display:block!important}
+  body.printmem .memtools,body.printmem .fabs,body.printmem .offpill,body.printmem #memmap,body.printmem .lb,body.printmem dialog{display:none!important}
+  body.printmem{background:#fff}
+}
 </style>
 <style>/* Leaflet 1.9.4 (BSD-2) */
 /* required styles */
@@ -1059,10 +1125,12 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <a href="#packing" data-v="packing"><span class="ti">🧳</span> Packing</a>
     <a href="#money" data-v="money"><span class="ti">💴</span> Money</a>
     <a href="#tips" data-v="tips"><span class="ti">💡</span> Tips</a>
+    <a href="#memories" data-v="memories"><span class="ti">📸</span> Memories</a>
   </nav>
 
   <!-- PLAN -->
   <section class="view" id="view-plan">
+    <div class="nowbar" id="nowbar" hidden></div>
     <div class="cards" id="cards"></div>
     <div class="route" id="route"></div>
     <details class="panel" id="tripmapbox" style="margin:10px 0"><summary><h3 style="margin:0">🗺 Trip map: the whole route</h3></summary><div class="tripmap" id="tripmap"></div><p class="mapnote">Hotels (H) and day trips. Tap a pin for details. Each day also has its own map.</p></details>
@@ -1214,10 +1282,15 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
 
     </div>
+    <div class="money" id="expbox"></div>
   </section>
+
+  <!-- MEMORIES -->
+  <section class="view" id="view-memories"><div id="memories"></div></section>
 
   <!-- TIPS -->
   <section class="view" id="view-tips">
+    <div class="panel sos" id="sos" style="margin-bottom:14px"></div>
     <div class="grid2">
       <div class="panel"><h3>🚆 Getting around</h3>
       <p style="font-size:13.5px;margin:4px 0 8px"><span class="badge r" style="margin:0">! RESERVE</span> marks trains that need a reserved seat: only the <b>Rapi:t</b> if you take it (30 Dec). Your <b>Skyliner</b> (21 &amp; 30 Dec) and Shinkansen (5 Jan) are already booked. Every other train, subway and bus: just tap Suica, no reservation.</p>
@@ -1279,6 +1352,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <li>Keep a photo of both passports and your travel insurance number on your phone.</li>
         </ul>
       </div>
+    </div>
+    <div class="grid2" style="margin-top:14px">
+      <div class="panel" id="syncbox"><h3>🔄 Sync our two phones</h3>
+        <p class="sub">Ticks, skips, moves, notes, expenses and the emergency card are saved on each phone separately. Send yours to each other (WhatsApp is fine) and the site merges them; nothing is lost. Photos stay on each phone.</p>
+        <div class="btnrow"><button class="mapbtn" id="sx">📤 Send my progress</button><label class="mapbtn g">📥 Load partner's file<input type="file" id="si" accept=".json,application/json,text/plain" hidden></label><button class="mapbtn g" id="scopy">📋 Copy as text</button></div>
+        <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">Got it as text instead? Paste it here</summary><textarea class="syncpaste" id="stext" placeholder="Paste your partner's text here"></textarea><button class="mapbtn" id="spaste" style="margin-top:6px">Merge</button></details>
+        <p class="sub" id="smsg" style="margin-top:8px"></p></div>
+      <div class="panel"><h3>📶 Offline &amp; home screen</h3>
+        <p class="sub" id="offst">Setting up offline mode…</p>
+        <p class="sub">Pages you open are saved automatically, including day maps you've looked at. Tap below once on Wi-Fi to also save every photo.</p>
+        <button class="mapbtn" id="offdl">📥 Save all photos for offline</button></div>
     </div>
     <div class="btnrow" style="margin-top:16px"><button class="ghost" id="reset">Reset all ticks &amp; notes</button></div>
   </section>
@@ -1923,7 +2007,7 @@ function render(){
   doneBox.ontoggle=()=>{store.doneOpen=doneBox.open;save()};
   const doneList=document.createElement("div");
   DAYS.forEach(d=>{
-    const dt=new Date(d.date+"T12:00:00");
+    const dt=new Date(d.date+"T12:00:00");const LST=stopsFor(d);
     const el=document.createElement("article");
     const past=tripOn&&d.date<todayISO;el.className="day"+(d.date===todayISO?" today open":"")+(past?" past":"");el.dataset.city=d.city;el.id=d.id;el.style.setProperty("--cc",C[d.city]);
     const booked=d.stops.some(s=>s[3]==="b");el.dataset.booked=booked;
@@ -1933,25 +2017,25 @@ function render(){
     const bk=d.stops.filter(s=>s[3]==="b");
     const chips=bk.slice(0,3).map(s=>`<span class="bchip">${/\d/.test(s[0])?s[0].replace("~","")+" ":""}${esc(shortT(s[1]))}</span>`).join("")+(bk.length>3?`<span class="bchip">+${bk.length-3}</span>`:"");
     el.innerHTML=`<div class="dayhead"><div class="dpic" style="background:linear-gradient(150deg,${C[d.city]},var(--ink))">${ph?`<img src="${IMG(ph[0],400)}" alt="" loading="lazy" onerror="this.remove()">`:""}<div class="dd"><span>${WD[dt.getDay()]}</span><b>${dt.getDate()}</b><span>${MONTH[dt.getMonth()]}</span></div></div>
-      <div class="dtitle"><span class="cityl">${d.date===todayISO?'<span class="todayl">TODAY</span>':past?'<span class="pastl">✓ DONE</span>':""}${cityName} · ${d.stops.length} stops</span><h3>${esc(d.title)}</h3>${chips?`<div class="bchips">${chips}</div>`:""}<div class="hotel">🏨 Tonight: ${esc(hotelFor(d.date))}</div></div><span class="chev">›</span></div>
+      <div class="dtitle"><span class="cityl">${d.date===todayISO?'<span class="todayl">TODAY</span>':past?'<span class="pastl">✓ DONE</span>':""}${cityName} · ${d.stops.length} stops</span><h3>${esc(d.title)}</h3>${chips?`<div class="bchips">${chips}</div>`:""}<div class="hotel">🏨 Tonight: ${esc(hotelFor(d.date))}</div><div class="wx" data-wx="${d.id}" hidden></div></div><span class="chev">›</span></div>
       <div class="body">${ph?`<figure class="dphoto"><img src="${IMG(ph[0],1200)}" alt="${esc(ph[1])}" loading="lazy" onerror="this.parentNode.remove()"><figcaption><span>${esc(ph[1])}</span><a href="${FILEPAGE(ph[0])}" target="_blank" rel="noopener">© Wikimedia Commons ↗</a></figcaption></figure>`:""}
       ${KEY[d.id]?`<div class="keys"><b>Must know</b><ul>${KEY[d.id].map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>`:""}
       ${TRANSIT[d.id]?goBox(TRANSIT[d.id]):""}
-      <div class="tl">${d.stops.map((s,i)=>{const k=d.id+"-"+i;const done=store[k];let prev="";for(let j=i-1;j>=0;j--){if(d.stops[j][4]){prev=d.stops[j][4];break}}
+      <div class="tl">${LST.map((E,i)=>{const s=E.s,k=E.k;const done=store[k],skip=store[k+"x"];let prev="";for(let j=i-1;j>=0;j--){if(LST[j].s[4]){prev=LST[j].s[4];break}}
         const [ic,title]=stopIcon(s[1]);const [short,rest]=splitText(s[2]);
         const badge=s[3]==="b"?'<span class="badge b">BOOKED</span>':s[3]==="w"?'<span class="badge w">NOTE</span>':'';const rs=resFor(s[1]);const rbadge=rs?`<span class="badge ${rs[1].startsWith("!")?"r":rs[1].startsWith("✓")?"ok":"n"}">${rs[1]}</span>`:"";const rnote=rs?`<p class="resnote ${rs[1].startsWith("!")?"r":""}">🎫 ${esc(rs[2])}</p>`:"";
         const hasMore=rest||rnote||(s[4]&&prev);const wt=stopWiki(s);
-        return `<div class="stop k-${s[3]} ${done?"done":""}"><input type="checkbox" data-k="${k}" ${done?"checked":""} aria-label="done"><div class="t">${s[0]}</div><div class="ico">${ic}</div>${wt?`<img class="spic" data-wiki="${esc(wt)}" alt="${esc(title)}" hidden loading="lazy" onerror="this.hidden=true">`:""}
-        <div class="what"><div class="st"><b>${esc(title)}</b>${rbadge}${badge}</div>${short?`<p class="short">${esc(short)}</p>`:""}
-        ${(s[4]||linksFor(s[1]).length||hasMore)?`<div class="links">${linksFor(s[1]).map(l=>`<a class="book" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}${s[4]?`<a href="${M(s[4])}" target="_blank" rel="noopener">📍 Map</a><a href="${DIR(s[4])}" target="_blank" rel="noopener">🚆 Go</a>`:""}${hasMore?`<button class="morebtn">More ▾</button>`:""}</div>`:""}
+        return `<div class="stop k-${s[3]} ${done?"done":""} ${skip?"skipped":""}"><input type="checkbox" data-k="${k}" ${done?"checked":""} aria-label="done"><div class="t">${s[0]}</div><div class="ico">${ic}</div>${wt?`<img class="spic" data-wiki="${esc(wt)}" alt="${esc(title)}" hidden loading="lazy" onerror="this.hidden=true">`:""}
+        <div class="what"><div class="st"><b>${esc(title)}</b>${rbadge}${badge}${skip?'<span class="badge sk">✗ SKIPPED</span>':""}${E.from?`<span class="badge n">↷ moved from ${E.from}</span>`:""}</div>${short?`<p class="short">${esc(short)}</p>`:""}
+        ${1?`<div class="links">${linksFor(s[1]).map(l=>`<a class="book" href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join("")}${s[4]?`<a href="${M(s[4])}" target="_blank" rel="noopener">📍 Map</a><a href="${DIR(s[4])}" target="_blank" rel="noopener">🚆 Go</a>`:""}${hasMore?`<button class="morebtn">More ▾</button>`:""}<button class="morebtn act" data-skip="${k}">${skip?"↺ Undo skip":"✗ Skip"}</button><button class="morebtn act" data-move="${k}">↷ Move</button></div>`:""}
         ${hasMore?`<div class="more">${rest?`<p>${esc(rest)}</p>`:""}${rnote}${s[4]&&prev?`<div class="links"><a href="${DIR(s[4],prev)}" target="_blank" rel="noopener">↪ Route from previous stop</a></div>`:""}</div>`:""}</div></div>`}).join("")}</div>
         ${(()=>{const pl=dayPlaces(d);return pl.length?`<div class="mapbar"><button class="mapbtn" data-map="${d.id}">🗺 Show day map (${pl.length} stops)</button><a class="mapbtn g" href="${gRoute(pl)}" target="_blank" rel="noopener">Open route in Google Maps ↗</a></div><div class="daymap" id="map-${d.id}" style="display:none"></div>`:""})()}
         <details class="extra" ${store["n-"+d.id]?"open":""}><summary>💡 Tips &amp; our notes</summary>${d.note?`<div class="daynote">💡 ${esc(d.note)}</div>`:""}
-        <textarea class="mynote" data-n="${d.id}" placeholder="Your notes for this day…">${esc(store["n-"+d.id]||"")}</textarea></details></div>`;
+        <textarea class="mynote" data-n="${d.id}" placeholder="Your notes for this day…">${esc(store["n-"+d.id]||"")}</textarea></details>${photoSlot(d)}</div>`;
     el.querySelector(".dayhead").onclick=()=>el.classList.toggle("open");
     el.querySelectorAll(".morebtn").forEach(b=>b.onclick=()=>{const st=b.closest(".stop");st.classList.toggle("showmore");b.textContent=st.classList.contains("showmore")?"Less ▴":"More ▾"});
     if(d.date===todayISO){const nm=tzMinutes(d.id==="d1220"||d.id==="d0109"?"Europe/Rome":"Asia/Tokyo"),sts=el.querySelectorAll(".tl .stop");
-      for(let i=0;i<d.stops.length;i++){const m=d.stops[i][0].match(/(\d{1,2}):(\d{2})/);if(m&&(+m[1]*60+ +m[2])>=nm-30){sts[i].classList.add("next");break}}}
+      for(let i=0;i<LST.length;i++){if(store[LST[i].k+"x"])continue;const m=LST[i].s[0].match(/(\d{1,2}):(\d{2})/);if(m&&(+m[1]*60+ +m[2])>=nm-30){sts[i].classList.add("next");break}}}
     (past?doneList:box).appendChild(el);
   });
   if(doneList.children.length){const n=doneList.children.length;
@@ -1961,14 +2045,15 @@ function render(){
     if(el.style.display==="none"){el.style.display="block";if(el._lg)el._lg.style.display="";b.textContent="🗺 Hide day map";if(!el._m){const pl=dayPlaces(d);el._m=makeMap(el,pl,CITYCOL[d.city]);const lg=document.createElement("ol");lg.className="maplegend";lg.innerHTML=pl.map(p=>`<li><b>${esc(p.t)}</b> ${esc(p.name)}</li>`).join("");el.after(lg);el._lg=lg}else el._m.invalidateSize()}else{el.style.display="none";if(el._lg)el._lg.style.display="none";b.textContent=`🗺 Show day map (${dayPlaces(d).length} stops)`}});
   box.querySelectorAll("input[data-k]").forEach(cb=>cb.onchange=()=>{store[cb.dataset.k]=cb.checked;cb.closest(".stop").classList.toggle("done",cb.checked);save();prog()});
   box.querySelectorAll("textarea").forEach(t=>t.oninput=()=>{store["n-"+t.dataset.n]=t.value;save()});
+  wireStops(box);
   // todo
   const td=document.getElementById("todolist");td.querySelectorAll("label").forEach(l=>l.remove());
   TODO.forEach((t,i)=>{const k="t-"+i;if(store[k]===undefined&&t[2])store[k]=true;const l=document.createElement("label");l.className=store[k]?"done":"";
     l.innerHTML=`<input type="checkbox" ${store[k]?"checked":""}><span>${esc(t[0])}${t[1]?` <a href="${t[1]}" target="_blank" rel="noopener">↗ link</a>`:""}</span>`;
     l.querySelector("input").onchange=e=>{store[k]=e.target.checked;l.className=e.target.checked?"done":"";save();todoProg()};td.appendChild(l)});todoProg();
-  prog();
+  prog();afterRender();
 }
-function prog(){const all=document.querySelectorAll("input[data-k]");const n=[...all].filter(c=>c.checked).length;
+function prog(){const all=[...document.querySelectorAll("input[data-k]")].filter(c=>!c.closest(".skipped"));const n=[...all].filter(c=>c.checked).length;
   document.getElementById("ptext").textContent=`${n} / ${all.length} stops done`;document.getElementById("pbar").style.width=(all.length?n/all.length*100:0)+"%"}
 let filter="all";
 function apply(){const q=document.getElementById("q").value.trim().toLowerCase();
@@ -1980,7 +2065,7 @@ document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{document.querySelec
 document.getElementById("q").oninput=apply;
 let exp=false;document.getElementById("expand").onclick=e=>{exp=!exp;document.querySelectorAll(".day").forEach(d=>d.classList.toggle("open",exp));e.target.textContent=exp?"Collapse all":"Expand all"};
 let armed=false;document.getElementById("reset").onclick=e=>{if(!armed){armed=true;e.target.textContent="Click again to confirm";setTimeout(()=>{armed=false;e.target.textContent="Reset all ticks & notes"},3000);return}
-  store={};save();armed=false;e.target.textContent="Reset all ticks & notes";render();renderPack();renderFood();renderShop();apply();applyThumbs()};
+  store={};save();armed=false;e.target.textContent="Reset all ticks & notes";render();renderPack();renderFood();renderShop();apply();applyThumbs();renderExp();renderSos()};
 // route bar
 const segs=[["travel","✈ Bari","20 Dec",2,"d1220"],["tokyo","Tokyo","21–30 Dec",5.5,"d1221"],["osaka","Osaka","30 Dec–3 Jan",3.6,"d1230"],["kyoto","Kyoto","3–7 Jan",3.2,"d0103"],["travel","Narita","7–8 Jan",2.3,"d0107"],["travel","Milan","8–9 Jan",2.3,"d0108"]];
 document.getElementById("route").innerHTML=segs.map(s=>`<div class="seg" data-go="${s[4]}" style="flex:${s[3]};background:${C[s[0]]}"><b>${s[1]}</b>${s[2]}</div>`).join("");
@@ -2049,6 +2134,206 @@ document.querySelectorAll(".pc").forEach(p=>p.onclick=p.onkeydown=e=>{if(e.type=
   document.getElementById("fabtips").onclick=()=>go("tips");
   document.getElementById("fab").onclick=()=>{go("money");setTimeout(()=>J.focus(),200)};
 })();
+// ===================== skip / move activities =====================
+const fmtD=iso=>{const t=new Date(iso+"T12:00:00");return t.getDate()+" "+MONTH[t.getMonth()]};
+const tmin=t=>{const m=String(t).match(/(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:null};
+// the stops shown on a day: its own (unless moved away) + any moved in, slotted in by time
+function stopsFor(d){const own=[],inc=[];
+  DAYS.forEach(o=>o.stops.forEach((s,i)=>{const k=o.id+"-"+i,mv=store["mv-"+k];if((mv||o.id)!==d.id)return;(o.id===d.id?own:inc).push({s,k,from:o.id===d.id?"":fmtD(o.date)})}));
+  inc.forEach(e=>{const t=tmin(e.s[0]);let at=own.length;if(t!=null)for(let j=0;j<own.length;j++){const u=tmin(own[j].s[0]);if(u!=null&&u>t){at=j;break}}own.splice(at,0,e)});
+  return own}
+function rerender(){const open=[...document.querySelectorAll(".day.open")].map(x=>x.id),y=scrollY;render();
+  open.forEach(id=>document.getElementById(id)?.classList.add("open"));apply();applyThumbs();scrollTo(0,y)}
+function wireStops(box){
+  box.querySelectorAll("[data-skip]").forEach(b=>b.onclick=()=>{const k=b.dataset.skip+"x";if(store[k])delete store[k];else store[k]=true;save();rerender()});
+  box.querySelectorAll("[data-move]").forEach(b=>b.onclick=()=>{const k=b.dataset.move,orig=k.split("-")[0],cur=store["mv-"+k]||orig;
+    const sel=document.createElement("select");sel.className="movesel";
+    sel.innerHTML=`<option value="">↷ Move to which day?</option>`+DAYS.map(d=>`<option value="${d.id}" ${d.id===cur?"disabled":""}>${fmtD(d.date)} · ${esc(d.title)}${d.id===orig&&cur!==orig?" (original day)":""}</option>`).join("");
+    b.replaceWith(sel);sel.focus();
+    sel.onchange=()=>{if(!sel.value)return;if(sel.value===orig)delete store["mv-"+k];else store["mv-"+k]=sel.value;save();const tgt=sel.value;rerender();document.getElementById(tgt)?.classList.add("open")}});
+}
+
+// ===================== weather (Open-Meteo, free, no key) =====================
+const WXP={tokyo:["Tokyo",35.69,139.70],osaka:["Osaka",34.69,135.49],kyoto:["Kyoto",34.99,135.76],fuji:["Fuji Five Lakes",35.50,138.76],yokohama:["Yokohama",35.45,139.63],kobe:["Kobe",34.68,135.18],nara:["Nara",34.68,135.83],narita:["Narita",35.77,140.39]};
+const WXDAY={d1225:"fuji",d1227:"yokohama",d0105:"kobe",d0106:"nara",d1221:"tokyo",d1230:"osaka",d0107:"kyoto",d0108:"narita"};
+const wxPlace=d=>WXDAY[d.id]||(WXP[d.city]?d.city:null);
+let WX={};try{WX=JSON.parse(localStorage.getItem("jp-wx")||"{}")}catch(e){}
+const WXI=c=>c===0?"☀️":c<=2?"🌤️":c===3?"☁️":c<=48?"🌫️":c<=57?"🌦️":c<=67?"🌧️":c<=77?"🌨️":c<=82?"🌦️":c<=86?"🌨️":"⛈️";
+function wxFor(d){const p=wxPlace(d);const w=p&&WX.data&&WX.data[p];if(!w)return null;const i=w.time.indexOf(d.date);if(i<0||w.max[i]==null)return null;
+  return {ic:WXI(w.code[i]),hi:Math.round(w.max[i]),lo:Math.round(w.min[i]),pp:w.pp?w.pp[i]:null,place:p!==d.city?WXP[p][0]:""}}
+const wxHTML=x=>`${x.ic} <b>${x.hi}°</b> / ${x.lo}°${x.pp!=null&&x.pp>=20?` · 💧${x.pp}%`:""}${x.place?` · ${x.place}`:""}`;
+function applyWx(){document.querySelectorAll("[data-wx]").forEach(el=>{const d=DAYS.find(x=>x.id===el.dataset.wx);const x=d&&wxFor(d);el.innerHTML=x?wxHTML(x):"";el.hidden=!x})}
+async function loadWx(){if(WX.t&&Date.now()-WX.t<3*36e5)return;const keys=Object.keys(WXP);
+  try{const u="https://api.open-meteo.com/v1/forecast?latitude="+keys.map(k=>WXP[k][1]).join(",")+"&longitude="+keys.map(k=>WXP[k][2]).join(",")+
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=16";
+    let j=await fetch(u).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});if(!Array.isArray(j))j=[j];const data={};
+    keys.forEach((k,i)=>{const dl=j[i].daily;data[k]={time:dl.time,code:dl.weather_code,max:dl.temperature_2m_max,min:dl.temperature_2m_min,pp:dl.precipitation_probability_max}});
+    // keep the last forecast for days that have dropped out of the window, so past days keep their weather
+    const old=WX.data||{};keys.forEach(k=>{const o=old[k];if(!o)return;o.time.forEach((t,i)=>{if(t<data[k].time[0]){data[k].time.unshift(t);data[k].code.unshift(o.code[i]);data[k].max.unshift(o.max[i]);data[k].min.unshift(o.min[i]);data[k].pp.unshift(o.pp?o.pp[i]:null)}})});
+    WX={t:Date.now(),data};try{localStorage.setItem("jp-wx",JSON.stringify(WX))}catch(e){}
+    applyWx();renderNow()}catch(e){}}
+
+// ===================== dialogs, taxi card, emergency card =====================
+function dlg(html){let d=document.getElementById("dlg");
+  if(!d){d=document.createElement("dialog");d.id="dlg";d.className="dlg";document.body.appendChild(d);d.addEventListener("click",e=>{if(e.target===d)d.close()})}
+  d.onclose=null;d.innerHTML=`<button class="dlgx" aria-label="Close">✕</button>`+html;d.querySelector(".dlgx").onclick=()=>d.close();if(!d.open)d.showModal();return d}
+// Japanese hotel names for the taxi card (editable in the card itself; check against the booking)
+const HOTELJP={"E Hotel Higashi Shinjuku":"イーホテル東新宿","APA Hotel Osaka Higobashi":"アパホテル〈大阪肥後橋駅前〉","Mitsui Garden Hotel Kyoto Station":"三井ガーデンホテル京都駅前","Narita Tobu Hotel Airport":"成田東武ホテルエアポート"};
+function taxi(h){const nk="jpn-"+h,ak="addr-"+h;const name=store[nk]||HOTELJP[h]||h,addr=store[ak]||"";
+  const d=dlg(`<p class="sub">🚕 Show this screen to the driver</p><div class="taxijp" contenteditable="true" data-k="${esc(nk)}">${esc(name)}</div>
+   <div class="taxiaddr" contenteditable="true" data-k="${esc(ak)}" data-ph="Tap here and paste the Japanese address from your booking">${esc(addr)}</div>
+   <p class="taxiph">このホテルまでお願いします。</p><p class="sub">“Please take us to this hotel.” · ${esc(h)}</p>
+   <div class="nowbtns"><a class="mapbtn" href="${M(h)}" target="_blank" rel="noopener">📍 Show on map</a></div>
+   <p class="sub" style="font-size:12px;margin-top:10px">Name and address are editable: check them against your booking once. Saved on this phone.</p>`);
+  d.querySelectorAll("[contenteditable]").forEach(el=>el.oninput=()=>{store[el.dataset.k]=el.textContent.trim();save()})}
+const SOSF=[["ins","Travel insurance company"],["pol","Policy number"],["insph","Insurance 24 h assistance phone"],["blood","Blood types (Mine / Carmine)"],["med","Allergies & medication"],["ice","Family contact at home"]];
+function sosHTML(){const iso=DAYS.some(d=>d.date===todayISO)&&todayISO>"2026-12-20"?todayISO:"2026-12-21";const h=hotelFor(iso);
+  return `<h3>🆘 Emergency card</h3><p class="sub">Works offline. Fill in the boxes once; they're saved on this phone.</p>
+  <div class="sosgrid"><a class="sosbig" href="tel:110"><b>110</b>🚓 Police</a><a class="sosbig" href="tel:119"><b>119</b>🚑 Ambulance · 🚒 Fire</a>
+   <a class="sosbig g" href="tel:+81-50-3816-2787"><b>050-3816-2787</b>📞 Japan Visitor Hotline · 24 h, English</a></div>
+  <p class="jpph"><span class="jp">救急車をお願いします</span> kyūkyūsha o onegai shimasu · “An ambulance, please”<br>
+   <span class="jp">助けてください</span> tasukete kudasai · “Please help”<br>
+   <span class="jp">病院に連れて行ってください</span> byōin ni tsurete itte kudasai · “Please take me to a hospital”<br>
+   <span class="jp">薬局</span> yakkyoku · pharmacy &nbsp; <span class="jp">交番</span> kōban · police box</p>
+  <p style="font-size:14px;margin:6px 0">🏨 ${iso===todayISO?"Tonight":"First hotel"}: <b>${esc(h)}</b> ${HOTELJP[h]?`<button class="morebtn act" data-taxi="${esc(h)}">🚕 Japanese name for the taxi</button>`:""}</p>
+  <div class="links"><a href="${M("Embassy of Italy in Tokyo")}" target="_blank" rel="noopener">🇮🇹 Italian Embassy, Tokyo</a><a href="${M("Consulate General of Italy in Osaka")}" target="_blank" rel="noopener">🇮🇹 Italian Consulate, Osaka</a><a href="${M("Embassy of the Republic of Türkiye in Tokyo")}" target="_blank" rel="noopener">🇹🇷 Turkish Embassy, Tokyo</a></div>
+  <div class="sosf">${SOSF.map(([k,l])=>`<label>${l}<input data-sos="${k}" value="${esc(store["sos-"+k]||"")}" autocomplete="off"></label>`).join("")}</div>`}
+function wireSos(root){root.querySelectorAll("[data-sos]").forEach(i=>i.oninput=()=>{store["sos-"+i.dataset.sos]=i.value;save()});root.querySelectorAll("[data-taxi]").forEach(b=>b.onclick=()=>taxi(b.dataset.taxi))}
+function renderSos(){const el=document.getElementById("sos");if(el){el.innerHTML=sosHTML();wireSos(el)}}
+function sosDlg(){const d=dlg(`<div class="sos">${sosHTML()}</div>`);wireSos(d);d.onclose=renderSos}
+
+// ===================== "now" bar (during the trip) =====================
+function nextBooked(i){const d=DAYS[i];const nm=tzMinutes(d.id==="d1220"||d.id==="d0109"?"Europe/Rome":"Asia/Tokyo");
+  for(const off of [0,1]){const dd=DAYS[i+off];if(!dd)break;
+    for(const e of stopsFor(dd)){if(e.s[3]!=="b"||store[e.k+"x"]||store[e.k])continue;const t=tmin(e.s[0]);if(t==null)continue;if(off===0&&t<nm)continue;return {e,diff:off*1440+t-nm,off}}}
+  return null}
+const relT=n=>n.off?"tomorrow":n.diff<60?`in ${n.diff} min`:`in ${Math.floor(n.diff/60)} h${n.diff%60?" "+n.diff%60+" min":""}`;
+function renderNow(){const nb=document.getElementById("nowbar");if(!nb)return;const i=DAYS.findIndex(d=>d.date===todayISO);if(i<0){nb.hidden=true;return}
+  const d=DAYS[i],h=hotelFor(d.date),x=wxFor(d),nx=nextBooked(i);nb.hidden=false;
+  nb.innerHTML=`<div class="nowh"><b>Today · Day ${i+1} of ${DAYS.length}</b>${x?`<span>${wxHTML(x)}</span>`:""}</div>
+   <div class="nowrow">🏨 Tonight: <b>${esc(h)}</b></div>
+   ${nx?`<div class="nowrow">⏭ Next booked: <b>${esc(nx.e.s[0])} ${esc(shortT(nx.e.s[1]))}</b><em>${relT(nx)}</em></div>`:""}
+   <div class="nowbtns">${HOTELJP[h]?`<button class="mapbtn g" data-taxi="${esc(h)}">🚕 Show to taxi</button><a class="mapbtn" href="${DIR(h)}" target="_blank" rel="noopener">🚆 Route to hotel</a>`:""}<button class="mapbtn" data-sos>🆘 Emergency</button><button class="mapbtn" data-jump="${d.id}">📅 Today's plan ↓</button></div>`;
+  nb.querySelectorAll("[data-taxi]").forEach(b=>b.onclick=()=>taxi(b.dataset.taxi));
+  nb.querySelector("[data-sos]").onclick=sosDlg;
+  nb.querySelector("[data-jump]").onclick=e=>{const el=document.getElementById(e.currentTarget.dataset.jump);el.classList.add("open");el.scrollIntoView({behavior:"smooth",block:"start"})}}
+
+// ===================== expenses =====================
+const RATE=()=>parseFloat(String(document.getElementById("rate").value).replace(",","."))||185;
+const CATS=["🍜 Food","🚆 Transport","🎟 Tickets","🛍 Shopping","🏨 Hotel","✨ Other"];
+const yen=n=>"¥"+Math.round(n).toLocaleString("en-GB");
+const eur=n=>"€"+n.toLocaleString("en-GB",{minimumFractionDigits:2,maximumFractionDigits:2});
+const CITYN={tokyo:"Tokyo",osaka:"Osaka",kyoto:"Kyoto",travel:"Travel days"};
+function renderExp(){const box=document.getElementById("expbox");if(!box)return;
+  if(!box.dataset.init){box.dataset.init=1;
+    box.innerHTML=`<h3>🧾 What we've spent</h3><p class="sub">Add as you go, in yen or euro. Saved on this phone; “Sync our two phones” in Tips combines both lists.</p>
+     <form class="expf" id="expf"><input id="ex-a" inputmode="decimal" placeholder="Amount" required autocomplete="off"><select id="ex-c" aria-label="Currency"><option value="JPY">¥</option><option value="EUR">€</option></select>
+     <input id="ex-w" placeholder="What? (ramen, Suica top-up…)" autocomplete="off"><select id="ex-cat" aria-label="Category">${CATS.map(c=>`<option>${c}</option>`).join("")}</select>
+     <select id="ex-who" aria-label="Who paid"><option>Both</option><option>Mine</option><option>Carmine</option></select><select id="ex-d" aria-label="Day">${DAYS.map(d=>`<option value="${d.date}">${fmtD(d.date)}</option>`).join("")}</select>
+     <button class="mapbtn">＋ Add</button></form><div id="exsum"></div><div id="exlist"></div>`;
+    box.querySelector("#expf").onsubmit=e=>{e.preventDefault();const a=parseFloat(box.querySelector("#ex-a").value.replace(",","."));if(!(a>0))return;const c=box.querySelector("#ex-c").value;
+      (store.exp=store.exp||[]).push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),d:box.querySelector("#ex-d").value,y:c==="JPY"?a:Math.round(a*RATE()),e:c==="EUR"?a:null,
+        w:box.querySelector("#ex-w").value.trim(),cat:box.querySelector("#ex-cat").value,who:box.querySelector("#ex-who").value});
+      save();box.querySelector("#ex-a").value="";box.querySelector("#ex-w").value="";renderExp()}}
+  const sel=box.querySelector("#ex-d");if(!sel.dataset.touched){sel.value=DAYS.some(d=>d.date===todayISO)?todayISO:(todayISO<DAYS[0].date?DAYS[0].date:DAYS[DAYS.length-1].date);sel.onchange=()=>sel.dataset.touched=1}
+  const ex=store.exp||[],r=RATE(),tot=ex.reduce((a,x)=>a+x.y,0);
+  const cityOf=iso=>(DAYS.find(x=>x.date===iso)||{}).city||"travel";
+  const sum=f=>{const o={};ex.forEach(x=>{const k=f(x);o[k]=(o[k]||0)+x.y});return o};
+  const chips=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="exchip">${esc(k)} <b>${yen(v)}</b></span>`).join("");
+  box.querySelector("#exsum").innerHTML=ex.length?`<div class="extot"><b>${yen(tot)}</b><span>≈ ${eur(tot/r)} in total</span></div>
+    <div class="exchips">${chips(sum(x=>x.cat))}</div><div class="exchips">${chips(sum(x=>CITYN[cityOf(x.d)]))}</div><div class="exchips">${chips(sum(x=>"Paid by "+x.who))}</div>`:`<p class="sub">Nothing added yet.</p>`;
+  const days=[...new Set(ex.map(x=>x.d))].sort().reverse();
+  box.querySelector("#exlist").innerHTML=days.map(d=>{const it=ex.filter(x=>x.d===d),t=it.reduce((a,x)=>a+x.y,0);
+    return `<div class="exday"><div class="exdh"><b>${fmtD(d)}</b><span>${yen(t)} · ${eur(t/r)}</span></div>${it.map(x=>`<div class="exrow"><span>${x.cat.split(" ")[0]} ${esc(x.w||x.cat.replace(/^\S+\s/,""))}</span><span class="n">${x.e!=null?eur(x.e)+" · ":""}${yen(x.y)}</span><small>${esc(x.who)}</small><button data-del="${x.id}" aria-label="Remove">✕</button></div>`).join("")}</div>`}).join("");
+  box.querySelectorAll("[data-del]").forEach(b=>b.onclick=()=>{const id=b.dataset.del;store.exp=(store.exp||[]).filter(x=>x.id!==id);(store.expDel=store.expDel||[]).push(id);save();renderExp()})}
+
+// ===================== our photos (saved on this phone, IndexedDB) =====================
+const PDB=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{const r=indexedDB.open("jp-photos",1);
+    r.onupgradeneeded=()=>r.result.createObjectStore("p",{keyPath:"id"}).createIndex("day","day");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}));
+  const tx=(m,f)=>open().then(db=>new Promise((res,rej)=>{const t=db.transaction("p",m);const q=f(t.objectStore("p"));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error)}));
+  return {add:o=>tx("readwrite",s=>s.put(o)),del:id=>tx("readwrite",s=>s.delete(id)),day:d=>tx("readonly",s=>s.index("day").getAll(d)),all:()=>tx("readonly",s=>s.getAll())}})();
+const PURL={};const purlOf=p=>PURL[p.id]||(PURL[p.id]=URL.createObjectURL(p.blob));
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{const sc=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(im.naturalWidth*sc);c.height=Math.round(im.naturalHeight*sc);
+    c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("could not read the photo")),"image/jpeg",.82)};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("this photo format can't be opened here"))};im.src=u})}
+const photoSlot=d=>todayISO>=d.date&&todayISO>=DAYS[0].date?`<div class="myph" data-ph="${d.id}"><b>📷 Our photos</b><div class="phgrid"></div><label class="mapbtn g">＋ Add photos<input type="file" accept="image/*" multiple hidden></label></div>`:"";
+async function fillOne(el){const day=el.dataset.ph;let list=[];try{list=await PDB.day(day)||[]}catch(e){}
+  const g=el.querySelector(".phgrid");g.innerHTML=list.sort((a,b)=>a.t-b.t).map(p=>`<img src="${purlOf(p)}" data-pid="${p.id}" alt="Our photo">`).join("");
+  g.querySelectorAll("img").forEach(im=>im.onclick=()=>photoView(im.dataset.pid,im.src));
+  const inp=el.querySelector("input[type=file]");if(inp&&!inp.onchange)inp.onchange=async()=>{const fs=[...inp.files];inp.value="";
+    for(const f of fs){try{const b=await shrink(f);await PDB.add({id:day+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),day,t:Date.now(),blob:b})}catch(e){alert("Couldn't save that photo: "+(e&&e.message||e))}}
+    try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}fillOne(el)}}
+function fillPhotos(root){if(!window.indexedDB||!root)return;root.querySelectorAll("[data-ph]").forEach(fillOne)}
+function photoView(id,src){const d=dlg(`<img class="dlgimg" src="${src}" alt="Our photo"><div class="nowbtns"><button class="mapbtn g" id="phdel">🗑 Remove this photo</button></div>`);
+  d.querySelector("#phdel").onclick=async()=>{if(!confirm("Remove this photo from this phone? This can't be undone."))return;await PDB.del(id);d.close();fillPhotos(document);if(document.getElementById("view-memories").classList.contains("on"))renderMem()}}
+
+// ===================== memories tab =====================
+async function renderMem(){const box=document.getElementById("memories");if(!box)return;const tripOn=todayISO>=DAYS[0].date;
+  let photos=[];try{photos=await PDB.all()||[]}catch(e){}
+  const byDay={};photos.forEach(p=>(byDay[p.day]=byDay[p.day]||[]).push(p));
+  const ticked=[];DAYS.forEach(d=>stopsFor(d).forEach(e=>{if(store[e.k])ticked.push({d,e})}));
+  const tot=(store.exp||[]).reduce((a,x)=>a+x.y,0);
+  const lived=DAYS.filter(d=>tripOn&&todayISO>=d.date).length;
+  const show=DAYS.filter(d=>(tripOn&&todayISO>=d.date)||byDay[d.id]||store["n-"+d.id]||stopsFor(d).some(e=>store[e.k]));
+  box.innerHTML=`<div class="memhead"><h2 style="margin-top:6px">📸 Our honeymoon memories</h2>
+    <p class="sub">${tripOn?"This fills itself as you go: the stops you tick, your day notes, the photos you add to each day and what you spend.":"During the trip this page fills itself: the stops you tick, your day notes, the photos you add to each day and what you spend. Afterwards, print it as a little book."}</p>
+    <div class="memstats"><div><b>${lived}</b>days</div><div><b>${ticked.length}</b>stops done</div><div><b>${photos.length}</b>photos</div><div><b>${tot?yen(tot):"–"}</b>spent</div></div>
+    <div class="memtools btnrow"><button class="mapbtn" id="memprint">🖨 Print / save as a PDF book</button></div></div>
+    ${ticked.some(t=>GEO[t.e.s[4]])?'<div class="tripmap" id="memmap"></div><p class="mapnote">Every stop you ticked.</p>':""}
+    ${show.map(d=>{const ph=(byDay[d.id]||[]).sort((a,b)=>a.t-b.t),tk=stopsFor(d).filter(e=>store[e.k]),note=store["n-"+d.id];
+      return `<article class="memday"><div class="memdh" style="--cc:${C[d.city]}"><b>${WD[new Date(d.date+"T12:00:00").getDay()]} ${fmtD(d.date)}</b><h3>${esc(d.title)}</h3></div>
+      ${ph.length?`<div class="memph">${ph.map(p=>`<img src="${purlOf(p)}" alt="Our photo">`).join("")}</div>`:""}
+      ${note?`<p class="memnote">${esc(note)}</p>`:""}
+      ${tk.length?`<ul class="memst">${tk.map(e=>`<li>✓ ${esc(shortT(e.s[1]))}</li>`).join("")}</ul>`:""}
+      ${!ph.length&&!note&&!tk.length?`<p class="sub" style="margin:8px 0 0">Nothing saved for this day yet: tick stops, write a note or add photos in the Plan.</p>`:""}</article>`}).join("")}`;
+  box.querySelector("#memprint").onclick=()=>{document.body.classList.add("printmem");setTimeout(()=>window.print(),50)};
+  const el=document.getElementById("memmap");
+  if(el&&typeof L!=="undefined"){const pts=ticked.filter(t=>GEO[t.e.s[4]]).map(t=>[GEO[t.e.s[4]],t]);const m=L.map(el,{scrollWheelZoom:false});
+    const tl=L.tileLayer(TILE,{attribution:ATTR,maxZoom:19});tl.on("tileerror",()=>fallbackBg(m));tl.addTo(m);
+    L.polyline(pts.map(p=>p[0]),{color:"#c8381f",weight:2,opacity:.45,dashArray:"4 6"}).addTo(m);
+    pts.forEach(([g,t])=>L.circleMarker(g,{radius:6,color:"#fff",weight:2,fillColor:CITYCOL[t.d.city],fillOpacity:1}).addTo(m).bindPopup(`<b>${esc(shortT(t.e.s[1]))}</b><br>${fmtD(t.d.date)}`));
+    if(pts.length===1)m.setView(pts[0][0],13);else m.fitBounds(pts.map(p=>p[0]),{padding:[30,30]});setTimeout(()=>m.invalidateSize(),60)}}
+window.addEventListener("afterprint",()=>document.body.classList.remove("printmem"));
+
+// ===================== sync the two phones (share a file, no account) =====================
+function exportData(){const s={...store};delete s.doneOpen;return {app:"jp-honeymoon",v:1,at:new Date().toISOString(),store:s}}
+function mergeIn(o){if(!o||o.app!=="jp-honeymoon"||!o.store)throw new Error("this isn't a Japan-trip sync file");const inc=o.store;let n=0;
+  const del=new Set([...(store.expDel||[]),...(inc.expDel||[])]);
+  for(const [k,v] of Object.entries(inc)){if(k==="exp"||k==="expDel"||k==="doneOpen")continue;const cur=store[k];
+    if(typeof v==="boolean"){if(v&&!cur){store[k]=true;n++}}
+    else if(k.startsWith("n-")){if(!cur){if(v){store[k]=v;n++}}else if(v&&cur!==v&&!cur.includes(v)){store[k]=v.includes(cur)?v:cur+"\n— "+v;n++}}
+    else if(cur===undefined||cur===""){store[k]=v;n++}}
+  const byId={};(store.exp||[]).forEach(x=>byId[x.id]=x);(inc.exp||[]).forEach(x=>{if(!byId[x.id]){byId[x.id]=x;n++}});
+  store.exp=Object.values(byId).filter(x=>!del.has(x.id));store.expDel=[...del];save();return n}
+function afterMerge(){rerender();renderPack();renderExp();renderSos();if(document.getElementById("view-memories").classList.contains("on"))renderMem()}
+function initSync(){const box=document.getElementById("syncbox");if(!box)return;const msg=t=>box.querySelector("#smsg").textContent=t;
+  const txt=()=>JSON.stringify(exportData());
+  box.querySelector("#sx").onclick=async()=>{const name="japan-sync-"+todayISO+"-"+Date.now().toString(36).slice(-4)+".json";
+    try{const f=new File([txt()],name,{type:"application/json"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Japan trip sync"});msg("Sent ✓ Your partner opens it here with “Load partner's file”.");return}}
+    catch(e){if(e&&e.name==="AbortError")return}
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt()],{type:"application/json"}));a.download=name;a.click();msg("Saved "+name+": send it to your partner.")};
+  box.querySelector("#scopy").onclick=async()=>{try{await navigator.clipboard.writeText(txt());msg("Copied ✓ Paste it in a WhatsApp message to your partner.")}catch(e){msg("Couldn't copy here; use “Send my progress” instead.")}};
+  const load=s=>{try{const n=mergeIn(JSON.parse(s));afterMerge();msg(n?`Merged ✓ ${n} new thing${n>1?"s":""} from your partner.`:"Already up to date ✓")}catch(e){msg("Couldn't read that: "+(e.message||e))}};
+  box.querySelector("#si").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(f)load(await f.text())};
+  box.querySelector("#spaste").onclick=()=>{const t=box.querySelector("#stext").value.trim();if(t){load(t);box.querySelector("#stext").value=""}}}
+
+// ===================== offline =====================
+function initOffline(){const pill=document.createElement("div");pill.className="offpill";pill.id="offpill";pill.textContent="📴 Offline: showing the copy saved on this phone";document.body.appendChild(pill);
+  const upd=()=>pill.hidden=navigator.onLine;upd();window.addEventListener("online",()=>{upd();loadWx()});window.addEventListener("offline",upd);
+  const st=document.getElementById("offst"),btn=document.getElementById("offdl");
+  if("serviceWorker" in navigator&&location.protocol.startsWith("http")){
+    navigator.serviceWorker.register("sw.js").then(()=>navigator.serviceWorker.ready).then(()=>{if(st)st.textContent="✓ This site now works without internet on this phone. Add it to the home screen so it opens like an app: Safari → Share → Add to Home Screen (Android: ⋮ → Add to Home screen)."}).catch(()=>{if(st)st.textContent="Offline mode couldn't start in this browser."});
+    try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  }else if(st)st.textContent="Offline mode starts when the site is opened from its web address.";
+  if(btn)btn.onclick=async()=>{const urls=new Set();Object.values(PHOTOS).forEach(p=>{urls.add(IMG(p[0],400));urls.add(IMG(p[0],1200))});CITYCARDS.forEach(c=>urls.add(IMG(c[2],600)));
+    urls.add(IMG("Kodaki fuji frm shojinko refurb.jpg",1400));Object.values(THUMBS).forEach(u=>u&&urls.add(u));
+    const list=[...urls];let i=0,ok=0;btn.disabled=true;
+    await Promise.all(Array.from({length:4},async()=>{while(i<list.length){const u=list[i++];try{await fetch(u,{mode:"no-cors"});ok++}catch(e){}btn.textContent=`Saving… ${ok} / ${list.length}`}}));
+    btn.disabled=false;btn.textContent=`✓ ${ok} photos saved for offline`}}
+
+function afterRender(){applyWx();fillPhotos(document.getElementById("days"));renderNow()}
+
 render();
 // trip overview map (lazy)
 document.getElementById("tripmapbox").addEventListener("toggle",e=>{const el=document.getElementById("tripmap");if(!e.target.open)return;if(el._m){el._m.invalidateSize();return}
@@ -2062,8 +2347,8 @@ document.getElementById("tripmapbox").addEventListener("toggle",e=>{const el=doc
   m.fitBounds(P.map(p=>GEO[p[0]]),{padding:[25,25]});setTimeout(()=>m.invalidateSize(),50)});
 
 // tabs / views
-const VIEWS=["plan","bookings","food","packing","money","tips"];
-function show(v){if(!VIEWS.includes(v))v="plan";document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="view-"+v));document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===v))}
+const VIEWS=["plan","bookings","food","packing","money","tips","memories"];
+function show(v){if(!VIEWS.includes(v))v="plan";document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="view-"+v));document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));if(v==="memories")renderMem()}
 function go(v){if(location.hash!=="#"+v){location.hash=v}else show(v);document.getElementById("tabs").scrollIntoView({block:"start"})}
 window.addEventListener("hashchange",()=>show(location.hash.slice(1)));
 document.querySelectorAll(".tabs a").forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.v)});
@@ -2093,9 +2378,10 @@ loadThumbs();
 const t=document.querySelector(".day.today");if(t)setTimeout(()=>t.scrollIntoView({behavior:"smooth"}),300);
 // when the Tokyo date changes (midnight, or phone woken up next day) move days around without a reload
 function checkDay(){const n=tokyoISO();if(n===todayISO)return;todayISO=n;
-  const open=[...document.querySelectorAll(".day.open")].map(x=>x.id);render();
-  open.forEach(id=>document.getElementById(id)?.classList.add("open"));apply();applyThumbs();countdown()}
-setInterval(checkDay,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkDay()});
+  rerender();countdown();renderExp();renderSos();if(document.getElementById("view-memories").classList.contains("on"))renderMem()}
+setInterval(()=>{checkDay();renderNow()},60000);
+renderExp();renderSos();loadWx();initSync();initOffline();
+document.getElementById("rate").addEventListener("input",renderExp);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkDay()});
 </script>
 </body>
 </html>
