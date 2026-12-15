@@ -49,6 +49,16 @@ section.alerts{margin:18px 0}
 h2{font-family:"Shippori Mincho",serif;font-size:24px;margin:30px 0 10px}
 .day{background:var(--card);border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden;box-shadow:0 1px 0 rgba(0,0,0,.03)}
 .day.today{outline:3px solid var(--red)}
+.todayl,.pastl{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.08em;border-radius:999px;padding:1px 8px;margin-right:6px;vertical-align:1px}
+.todayl{background:var(--red);color:#fff}
+.pastl{background:#e6efe3;color:#2f6b3a}
+.day.past{opacity:.8}
+.donedays{margin:26px 0 10px;border-top:2px dashed var(--line);padding-top:12px}
+.donedays>summary{cursor:pointer;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;list-style:none;padding:10px 14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.donedays>summary::-webkit-details-marker{display:none}
+.donedays>summary b{font-family:"Shippori Mincho",serif;font-size:19px}
+.donedays>summary span{color:var(--muted);font-size:13px}
+.donedays.hidden{display:none}
 .dayhead{display:flex;gap:14px;align-items:center;padding:14px 16px;cursor:pointer;user-select:none}
 .date{flex:0 0 62px;text-align:center;border-radius:12px;color:#fff;padding:6px 0}
 .date .d{font-family:"Shippori Mincho",serif;font-size:24px;font-weight:800;line-height:1.1}
@@ -1033,7 +1043,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <p class="eyebrow">♡ Honeymoon ♡</p><h1>Mine &amp; Carmine</h1>
     <p>Our Japan honeymoon · Bari → Tokyo → Osaka → Kyoto → Bari · 20 Dec 2026 – 9 Jan 2027</p>
     <div class="stats">
-      <div class="stat"><b id="countdown">–</b>days to go</div>
+      <div class="stat"><b id="countdown">–</b><span id="countlbl">days to go</span></div>
       <div class="stat"><b>18</b>nights in Japan</div>
       <div class="stat"><b>3+4</b>cities + day trips</div>
       <div class="stat"><b>8</b>flights</div>
@@ -1686,7 +1696,11 @@ let store={};
 try{store=JSON.parse(localStorage.getItem("jp-trip")||"{}")}catch(e){store={}}
 const save=()=>{try{localStorage.setItem("jp-trip",JSON.stringify(store))}catch(e){}};
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const todayISO=(()=>{const n=new Date();return n.getFullYear()+"-"+String(n.getMonth()+1).padStart(2,"0")+"-"+String(n.getDate()).padStart(2,"0")})();
+// "today" follows Tokyo time. Test another day with ?date=2026-12-25
+const DATE_OVERRIDE=(new URLSearchParams(location.search).get("date")||"").match(/^\d{4}-\d{2}-\d{2}$/)?.[0];
+const tokyoISO=()=>DATE_OVERRIDE||new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Tokyo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const tzMinutes=tz=>{const p=new Intl.DateTimeFormat("en-GB",{timeZone:tz,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());return +p.find(x=>x.type==="hour").value*60+ +p.find(x=>x.type==="minute").value};
+let todayISO=tokyoISO();
 
 // ===== day helpers: icons, short text, hotel, must-know =====
 const EMO=/^(\p{Extended_Pictographic}️?)\s*/u;
@@ -1904,10 +1918,14 @@ const lineChips=h=>h.replace(LRE,m=>{const l=LN.find(x=>x[0]===m);return `<span 
 const goBox=t=>`<div class="go"><div class="goh"><b>🚇 Getting around</b><span class="gopass">${esc(t.pass)}</span></div><ul>${t.legs.map(l=>`<li><b>${esc(l[0])}</b><span>${lineChips(esc(l[1]))}${l[4]?`<span class="exitl">🚪 ${lineChips(esc(l[4]))}</span>`:""}</span>${(l[2]||l[3])?`<em>${[l[2],l[3]].filter(Boolean).map(x=>x==="pass"?"🎫 pass":x==="booked"?"✓ booked":esc(x)).join(" · ")}</em>`:""}</li>`).join("")}</ul></div>`;
 function render(){
   const box=document.getElementById("days");box.innerHTML="";
+  const tripOn=todayISO>=DAYS[0].date;
+  const doneBox=document.createElement("details");doneBox.className="donedays";doneBox.id="donedays";if(store.doneOpen)doneBox.open=true;
+  doneBox.ontoggle=()=>{store.doneOpen=doneBox.open;save()};
+  const doneList=document.createElement("div");
   DAYS.forEach(d=>{
     const dt=new Date(d.date+"T12:00:00");
     const el=document.createElement("article");
-    el.className="day"+(d.date===todayISO?" today open":"");el.dataset.city=d.city;el.id=d.id;el.style.setProperty("--cc",C[d.city]);
+    const past=tripOn&&d.date<todayISO;el.className="day"+(d.date===todayISO?" today open":"")+(past?" past":"");el.dataset.city=d.city;el.id=d.id;el.style.setProperty("--cc",C[d.city]);
     const booked=d.stops.some(s=>s[3]==="b");el.dataset.booked=booked;
     el.dataset.text=(d.title+" "+d.stops.map(s=>s.join(" ")).join(" ")+" "+(d.note||"")+" "+(KEY[d.id]||[]).join(" ")).toLowerCase();
     const cityName={tokyo:"Tokyo",osaka:"Osaka",kyoto:"Kyoto",travel:"Travel day"}[d.city];
@@ -1915,7 +1933,7 @@ function render(){
     const bk=d.stops.filter(s=>s[3]==="b");
     const chips=bk.slice(0,3).map(s=>`<span class="bchip">${/\d/.test(s[0])?s[0].replace("~","")+" ":""}${esc(shortT(s[1]))}</span>`).join("")+(bk.length>3?`<span class="bchip">+${bk.length-3}</span>`:"");
     el.innerHTML=`<div class="dayhead"><div class="dpic" style="background:linear-gradient(150deg,${C[d.city]},var(--ink))">${ph?`<img src="${IMG(ph[0],400)}" alt="" loading="lazy" onerror="this.remove()">`:""}<div class="dd"><span>${WD[dt.getDay()]}</span><b>${dt.getDate()}</b><span>${MONTH[dt.getMonth()]}</span></div></div>
-      <div class="dtitle"><span class="cityl">${cityName} · ${d.stops.length} stops</span><h3>${esc(d.title)}</h3>${chips?`<div class="bchips">${chips}</div>`:""}<div class="hotel">🏨 Tonight: ${esc(hotelFor(d.date))}</div></div><span class="chev">›</span></div>
+      <div class="dtitle"><span class="cityl">${d.date===todayISO?'<span class="todayl">TODAY</span>':past?'<span class="pastl">✓ DONE</span>':""}${cityName} · ${d.stops.length} stops</span><h3>${esc(d.title)}</h3>${chips?`<div class="bchips">${chips}</div>`:""}<div class="hotel">🏨 Tonight: ${esc(hotelFor(d.date))}</div></div><span class="chev">›</span></div>
       <div class="body">${ph?`<figure class="dphoto"><img src="${IMG(ph[0],1200)}" alt="${esc(ph[1])}" loading="lazy" onerror="this.parentNode.remove()"><figcaption><span>${esc(ph[1])}</span><a href="${FILEPAGE(ph[0])}" target="_blank" rel="noopener">© Wikimedia Commons ↗</a></figcaption></figure>`:""}
       ${KEY[d.id]?`<div class="keys"><b>Must know</b><ul>${KEY[d.id].map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>`:""}
       ${TRANSIT[d.id]?goBox(TRANSIT[d.id]):""}
@@ -1932,10 +1950,13 @@ function render(){
         <textarea class="mynote" data-n="${d.id}" placeholder="Your notes for this day…">${esc(store["n-"+d.id]||"")}</textarea></details></div>`;
     el.querySelector(".dayhead").onclick=()=>el.classList.toggle("open");
     el.querySelectorAll(".morebtn").forEach(b=>b.onclick=()=>{const st=b.closest(".stop");st.classList.toggle("showmore");b.textContent=st.classList.contains("showmore")?"Less ▴":"More ▾"});
-    if(d.date===todayISO){const now=new Date(),nm=now.getHours()*60+now.getMinutes(),sts=el.querySelectorAll(".tl .stop");
+    if(d.date===todayISO){const nm=tzMinutes(d.id==="d1220"||d.id==="d0109"?"Europe/Rome":"Asia/Tokyo"),sts=el.querySelectorAll(".tl .stop");
       for(let i=0;i<d.stops.length;i++){const m=d.stops[i][0].match(/(\d{1,2}):(\d{2})/);if(m&&(+m[1]*60+ +m[2])>=nm-30){sts[i].classList.add("next");break}}}
-    box.appendChild(el);
+    (past?doneList:box).appendChild(el);
   });
+  if(doneList.children.length){const n=doneList.children.length;
+    doneBox.innerHTML=`<summary><b>✓ What's done</b><span>${n} day${n>1?"s":""} behind us · tap to look back</span></summary>`;
+    doneBox.appendChild(doneList);box.appendChild(doneBox)}
   box.querySelectorAll("button[data-map]").forEach(b=>b.onclick=()=>{const id=b.dataset.map;const el=document.getElementById("map-"+id);const d=DAYS.find(x=>x.id===id);
     if(el.style.display==="none"){el.style.display="block";if(el._lg)el._lg.style.display="";b.textContent="🗺 Hide day map";if(!el._m){const pl=dayPlaces(d);el._m=makeMap(el,pl,CITYCOL[d.city]);const lg=document.createElement("ol");lg.className="maplegend";lg.innerHTML=pl.map(p=>`<li><b>${esc(p.t)}</b> ${esc(p.name)}</li>`).join("");el.after(lg);el._lg=lg}else el._m.invalidateSize()}else{el.style.display="none";if(el._lg)el._lg.style.display="none";b.textContent=`🗺 Show day map (${dayPlaces(d).length} stops)`}});
   box.querySelectorAll("input[data-k]").forEach(cb=>cb.onchange=()=>{store[cb.dataset.k]=cb.checked;cb.closest(".stop").classList.toggle("done",cb.checked);save();prog()});
@@ -1953,7 +1974,8 @@ let filter="all";
 function apply(){const q=document.getElementById("q").value.trim().toLowerCase();
   document.querySelectorAll(".day").forEach(d=>{let ok=filter==="all"||(filter==="booked"?d.dataset.booked==="true":d.dataset.city===filter||(d.dataset.city==="travel"&&false));
     if(filter==="osaka"&&d.id==="d1230")ok=true; if(filter==="tokyo"&&(d.id==="d0107"||d.id==="d0108"))ok=true;
-    if(q&&!d.dataset.text.includes(q))ok=false; d.classList.toggle("hidden",!ok); if(q&&ok)d.classList.add("open")})}
+    if(q&&!d.dataset.text.includes(q))ok=false; d.classList.toggle("hidden",!ok); if(q&&ok)d.classList.add("open")});
+  const db=document.getElementById("donedays");if(db){const vis=db.querySelectorAll(".day:not(.hidden)").length;db.classList.toggle("hidden",!vis);if(q&&vis)db.open=true}}
 document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("on"));c.classList.add("on");filter=c.dataset.f;apply()});
 document.getElementById("q").oninput=apply;
 let exp=false;document.getElementById("expand").onclick=e=>{exp=!exp;document.querySelectorAll(".day").forEach(d=>d.classList.toggle("open",exp));e.target.textContent=exp?"Collapse all":"Expand all"};
@@ -1964,8 +1986,12 @@ const segs=[["travel","✈ Bari","20 Dec",2,"d1220"],["tokyo","Tokyo","21–30 D
 document.getElementById("route").innerHTML=segs.map(s=>`<div class="seg" data-go="${s[4]}" style="flex:${s[3]};background:${C[s[0]]}"><b>${s[1]}</b>${s[2]}</div>`).join("");
 document.querySelectorAll(".seg").forEach(s=>s.onclick=()=>{go("plan");const d=document.getElementById(s.dataset.go);d.classList.add("open");d.scrollIntoView({behavior:"smooth",block:"start"})});
 // countdown
-(function(){const start=new Date("2026-12-20T09:10:00+01:00");const diff=Math.ceil((start-new Date())/864e5);
-  document.getElementById("countdown").textContent=diff>0?diff:(new Date()<new Date("2027-01-10")?"On trip!":"✓")})();
+function countdown(){const cd=document.getElementById("countdown"),lb=document.getElementById("countlbl");
+  const i=DAYS.findIndex(d=>d.date===todayISO);
+  if(i>=0){cd.textContent="Day "+(i+1);lb.textContent="of "+DAYS.length;return}
+  if(todayISO>DAYS[DAYS.length-1].date){cd.textContent="✓";lb.textContent="trip done ♡";return}
+  const start=new Date("2026-12-20T09:10:00+01:00");cd.textContent=Math.max(1,Math.ceil((start-new Date())/864e5));lb.textContent="days to go"}
+countdown();
 
 // header photo
 document.querySelector("header").style.setProperty("--hero",`url("${IMG("Kodaki fuji frm shojinko refurb.jpg",1400)}")`);
@@ -2065,6 +2091,11 @@ renderShop();
 loadThumbs();
 
 const t=document.querySelector(".day.today");if(t)setTimeout(()=>t.scrollIntoView({behavior:"smooth"}),300);
+// when the Tokyo date changes (midnight, or phone woken up next day) move days around without a reload
+function checkDay(){const n=tokyoISO();if(n===todayISO)return;todayISO=n;
+  const open=[...document.querySelectorAll(".day.open")].map(x=>x.id);render();
+  open.forEach(id=>document.getElementById(id)?.classList.add("open"));apply();applyThumbs();countdown()}
+setInterval(checkDay,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkDay()});
 </script>
 </body>
 </html>
