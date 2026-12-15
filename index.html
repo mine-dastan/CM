@@ -60,6 +60,7 @@ h2{font-family:"Shippori Mincho",serif;font-size:24px;margin:30px 0 10px}
 .donedays>summary b{font-family:"Shippori Mincho",serif;font-size:19px}
 .donedays>summary span{color:var(--muted);font-size:13px}
 .donedays.hidden{display:none}
+.planinfo{margin-top:22px;border-top:2px dashed var(--line);padding-top:8px}
 .dayhead{display:flex;gap:14px;align-items:center;padding:14px 16px;cursor:pointer;user-select:none}
 .date{flex:0 0 62px;text-align:center;border-radius:12px;color:#fff;padding:6px 0}
 .date .d{font-family:"Shippori Mincho",serif;font-size:24px;font-weight:800;line-height:1.1}
@@ -1142,6 +1143,17 @@ svg.leaflet-image-layer.leaflet-interactive path {
     <div class="nowbar" id="nowbar" hidden></div>
     <div class="cards" id="cards"></div>
     <div class="route" id="route"></div>
+  <div class="controls">
+    <button class="chip on" data-f="all">All days</button>
+    <button class="chip" data-f="tokyo"><span class="dot" style="background:var(--tokyo)"></span>Tokyo</button>
+    <button class="chip" data-f="osaka"><span class="dot" style="background:var(--osaka)"></span>Osaka</button>
+    <button class="chip" data-f="kyoto"><span class="dot" style="background:var(--kyoto)"></span>Kyoto</button>
+    <input class="search" id="q" placeholder="Search: ramen, shrine, Fuji…">
+    <div class="progress"><span id="ptext">0 / 0 done</span><div class="bar"><i id="pbar"></i></div>
+      <button class="ghost" id="expand">Expand all</button></div>
+  </div>
+    <div id="days"></div>
+    <div class="planinfo">
     <details class="panel" id="tripmapbox" style="margin:10px 0"><summary><h3 style="margin:0">🗺 Trip map: the whole route</h3></summary><div class="tripmap" id="tripmap"></div><p class="mapnote">Hotels (H) and day trips. Tap a pin for details. Each day also has its own map.</p></details>
     <details class="panel" style="margin:10px 0"><summary><h3 style="margin:0">🚇 Tickets &amp; passes: what to use</h3></summary>
       <ul class="passes" style="margin:10px 0 4px;font-size:14px">
@@ -1175,16 +1187,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
       <p style="font-size:14px;margin:4px 0;line-height:1.9"><span class="jp">出口 deguchi</span> exit · <span class="jp">改札 kaisatsu</span> ticket gate · <span class="jp">乗換 norikae</span> transfer · <span class="jp">北口 / 南口 / 東口 / 西口</span> north / south / east / west exit · <span class="jp">中央口</span> central exit · <span class="jp">各停</span> local (stops everywhere) · <span class="jp">快速 / 急行</span> rapid / express (skips stops)</p>
     </details>
     <details class="alert"><summary><b>⚠ New Year closures, 29 Dec–3 Jan</b></summary>Many museums, offices and some restaurants close. Shrines and temples stay open and are at their busiest, and convenience stores never close. Shops are mostly shut on 1 Jan, and the big department-store sales (fukubukuro lucky bags) start on 2 Jan.</details>
-  <div class="controls">
-    <button class="chip on" data-f="all">All days</button>
-    <button class="chip" data-f="tokyo"><span class="dot" style="background:var(--tokyo)"></span>Tokyo</button>
-    <button class="chip" data-f="osaka"><span class="dot" style="background:var(--osaka)"></span>Osaka</button>
-    <button class="chip" data-f="kyoto"><span class="dot" style="background:var(--kyoto)"></span>Kyoto</button>
-    <input class="search" id="q" placeholder="Search: ramen, shrine, Fuji…">
-    <div class="progress"><span id="ptext">0 / 0 done</span><div class="bar"><i id="pbar"></i></div>
-      <button class="ghost" id="expand">Expand all</button></div>
-  </div>
-    <div id="days"></div>
+    </div>
   </section>
 
   <!-- BOOKINGS & TO-DO -->
