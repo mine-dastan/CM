@@ -260,7 +260,14 @@ figure.dphoto{margin:2px 0 10px;border-radius:12px;overflow:hidden;position:rela
 .dayhead .chev{align-self:center;padding:0 6px}
 .body{padding:2px 18px 16px}
 .keys{background:#fff6ee;border:1px solid #f3d3bd;border-left:4px solid var(--red);border-radius:12px;padding:10px 14px;margin:0 0 10px}
-.keys>b{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.keys>b,.keys>summary b{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.keys>summary,.go>summary{padding:0;font-weight:400}.keys>summary::after{color:var(--red)}.go>summary::after{color:var(--tokyo);margin-left:6px}
+.go:not([open])>summary{flex-wrap:nowrap}.go>summary b{white-space:nowrap}.go:not([open])>summary .gopass{margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kn{font-size:11px;font-weight:700;background:var(--red);color:#fff;border-radius:999px;padding:0 7px}
+details.keys:not([open]),details.go:not([open]){padding-top:8px;padding-bottom:8px}
+.clockbox{margin:14px 0 0}.clockbox>summary{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 16px;font-weight:500;font-size:14px;gap:14px;flex-wrap:wrap}
+.clockbox>summary b{font-variant-numeric:tabular-nums}.clockbox .clocks{margin-top:8px}
+#view-tips details.panel>summary h3{font-size:17px}
 .keys ul{margin:5px 0 0;padding:0;list-style:none;display:grid;gap:4px}
 .keys li{font-size:14px;font-weight:500;padding-left:22px;position:relative;line-height:1.4}
 .keys li::before{content:"⚑";position:absolute;left:2px;color:var(--red)}
@@ -1118,16 +1125,16 @@ svg.leaflet-image-layer.leaflet-interactive path {
     </div>
   </header>
 
-  <div class="clocks" id="clocks" aria-label="Time in Italy, Turkey and Japan"></div>
+  <details class="clockbox" id="clockbox"><summary id="clocksum">🕐 Time in Japan, Italy and Turkey</summary><div class="clocks" id="clocks" aria-label="Time in Italy, Turkey and Japan"></div></details>
 
   <nav class="tabs" id="tabs">
     <a href="#plan" data-v="plan"><span class="ti">📅</span> Plan</a>
+    <a href="#memories" data-v="memories"><span class="ti">📸</span> Memories</a>
     <a href="#bookings" data-v="bookings"><span class="ti">✅</span> Bookings</a>
     <a href="#food" data-v="food"><span class="ti">🍜</span> Eat &amp; Buy</a>
-    <a href="#packing" data-v="packing"><span class="ti">🧳</span> Packing</a>
     <a href="#money" data-v="money"><span class="ti">💴</span> Money</a>
+    <a href="#packing" data-v="packing"><span class="ti">🧳</span> Packing</a>
     <a href="#tips" data-v="tips"><span class="ti">💡</span> Tips</a>
-    <a href="#memories" data-v="memories"><span class="ti">📸</span> Memories</a>
   </nav>
 
   <!-- PLAN -->
@@ -1288,9 +1295,9 @@ svg.leaflet-image-layer.leaflet-interactive path {
 
   <!-- TIPS -->
   <section class="view" id="view-tips">
-    <div class="panel sos" id="sos" style="margin-bottom:14px"></div>
+    <details class="panel sos" style="margin-bottom:14px"><summary><h3>🆘 Emergency card</h3></summary><div id="sos"></div></details>
     <div class="grid2">
-      <div class="panel"><h3>🚆 Getting around</h3>
+      <details class="panel"><summary><h3>🚆 Getting around</h3></summary>
       <p style="font-size:13.5px;margin:4px 0 8px"><span class="badge r" style="margin:0">! RESERVE</span> marks trains that need a reserved seat: only the <b>Rapi:t</b> if you take it (30 Dec). Your <b>Skyliner</b> (21 &amp; 30 Dec) and Shinkansen (5 Jan) are already booked. Every other train, subway and bus: just tap Suica, no reservation.</p>
       <ul>
         <li><b>IC card:</b> add Suica to Apple Wallet on each iPhone (one Suica per phone). It works on trains, metros, buses and in convenience stores in Tokyo, Osaka and Kyoto. Max balance ¥20,000.</li>
@@ -1303,8 +1310,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
         <li><b>Kyoto → KIX (7 Jan):</b> the JR Haruka express leaves from Kyoto Station, next to your hotel (about 75–80 min). Take one around 16:30 for the 20:05 flight.</li>
         <li><b>Domestic flights:</b> low-cost carriers have strict baggage limits. Check what's included on both the NRT→KIX and KIX→NRT tickets.</li>
       </ul>
-      </div>
-      <div class="panel"><h3>📱 Apps</h3>
+      </details>
+      <details class="panel"><summary><h3>📱 Apps</h3></summary>
         <p class="sub"><b>★ Essential</b>: install and set up at home, before 21 Dec.</p>
         <ul>
           <li>★ <b>Google Maps</b>: the best for trains in Japan (platforms, transfers, live times). All "Get there" links open it. Download offline maps of Tokyo, Osaka and Kyoto.</li>
@@ -1323,8 +1330,8 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <li><b>Klook</b>: Shibuya Sky and other tickets with foreign cards.</li>
           <li><b>Wise / Revolut</b>: card with good exchange rates.</li>
         </ul>
-      </div>
-      <div class="panel"><h3>🙇 Etiquette</h3>
+      </details>
+      <details class="panel"><summary><h3>🙇 Etiquette</h3></summary>
         <ul>
           <li>Trains are quiet: no phone calls, low voices.</li>
           <li>Escalators: stand <b>left</b> in Tokyo, <b>right</b> in Osaka; follow the crowd in Kyoto.</li>
@@ -1334,33 +1341,33 @@ svg.leaflet-image-layer.leaflet-interactive path {
           <li>At shrines: bow, coin, bow twice, clap twice, pray, bow once.</li>
           <li>No tipping, ever. Onsen often refuse tattoos.</li>
         </ul>
-      </div>
-      <div class="panel"><h3>❄ Winter tips</h3>
+      </details>
+      <details class="panel"><summary><h3>❄ Winter tips</h3></summary>
       <ul>
         <li>Expect about 2–12 °C. Days are dry and often sunny, which is the best season for clear views of Mt Fuji. Wear layers. Heattech-style base layers from Uniqlo are cheap and very good.</li>
         <li>Sunset is around 16:30. Plan outdoor sights for the morning and keep illuminations and city views for evening.</li>
         <li>Carry some cash for shrine stalls, small restaurants and offerings at hatsumode (a 5-yen coin is traditionally lucky).</li>
         <li>Shoes come off in temples and some restaurants, so bring socks without holes.</li>
       </ul>
-    </div>
-      <div class="panel"><h3>🆘 Emergencies</h3>
+    </details>
+      <details class="panel"><summary><h3>🆘 Emergencies</h3></summary>
         <ul>
           <li><b>110</b> police · <b>119</b> ambulance &amp; fire.</li>
           <li>Japan Visitor Hotline (JNTO, 24 h, English): <b>050-3816-2787</b>.</li>
           <li>Keep a photo of both passports and your travel insurance number on your phone.</li>
         </ul>
-      </div>
+      </details>
     </div>
     <div class="grid2" style="margin-top:14px">
-      <div class="panel" id="syncbox"><h3>🔄 Sync our two phones</h3>
+      <details class="panel" id="syncbox"><summary><h3>🔄 Sync our two phones</h3></summary>
         <p class="sub">Ticks, skips, moves, notes, expenses and the emergency card are saved on each phone separately. Send yours to each other (WhatsApp is fine) and the site merges them; nothing is lost. Photos stay on each phone.</p>
         <div class="btnrow"><button class="mapbtn" id="sx">📤 Send my progress</button><label class="mapbtn g">📥 Load partner's file<input type="file" id="si" accept=".json,application/json,text/plain" hidden></label><button class="mapbtn g" id="scopy">📋 Copy as text</button></div>
         <details style="margin-top:8px"><summary class="sub" style="cursor:pointer">Got it as text instead? Paste it here</summary><textarea class="syncpaste" id="stext" placeholder="Paste your partner's text here"></textarea><button class="mapbtn" id="spaste" style="margin-top:6px">Merge</button></details>
-        <p class="sub" id="smsg" style="margin-top:8px"></p></div>
-      <div class="panel"><h3>📶 Offline &amp; home screen</h3>
+        <p class="sub" id="smsg" style="margin-top:8px"></p></details>
+      <details class="panel"><summary><h3>📶 Offline &amp; home screen</h3></summary>
         <p class="sub" id="offst">Setting up offline mode…</p>
         <p class="sub">Pages you open are saved automatically, including day maps you've looked at. Tap below once on Wi-Fi to also save every photo.</p>
-        <button class="mapbtn" id="offdl">📥 Save all photos for offline</button></div>
+        <button class="mapbtn" id="offdl">📥 Save all photos for offline</button></details>
     </div>
     <div class="btnrow" style="margin-top:16px"><button class="ghost" id="reset">Reset all ticks &amp; notes</button></div>
   </section>
@@ -1395,7 +1402,7 @@ const PHOTOS={
  d1227:["Minato Mirai 21 Mid View.JPG","Minato Mirai waterfront, Yokohama"],
  d1228:["Akihabara 2011012302.jpg","Akihabara Electric Town"],
  d1229:["Ameya Yokocho Shopping Street (53075074633).jpg","Ameyoko market under the Ueno tracks, busiest in the year-end rush"],
- d1230:["Osaka skyline at night from Umeda Sky Building.jpg","Osaka at night from the Umeda Sky Building"],
+ d1230:["Night view out of the Umeda Sky Building.jpg","Osaka at night from the Umeda Sky Building"],
  d1231:["Osaka Castle 02bs3200.jpg","Osaka Castle"],
  d0101:["Sumiyoshi-taisha, keidai-2.jpg","Sumiyoshi Taisha, for your first shrine visit of 2027"],
  d0102:["Dotonbori, Osaka, at night, November 2016.jpg","Dōtonbori's neon by the canal"],
@@ -1997,7 +2004,7 @@ const LN=[["Ōedo","E","#B6007A"],["Fukutoshin","F","#9C5E31"],["Ginza line","G"
  ["Haruka","JR","#2E5AAC"],["Kaigan line","K","#0091DA"],["Nozomi","JR","#1E50A2"]];
 const LRE=new RegExp(LN.map(l=>l[0]).join("|"),"g");
 const lineChips=h=>h.replace(LRE,m=>{const l=LN.find(x=>x[0]===m);return `<span class="ln" style="--lc:${l[2]}"><i>${l[1]}</i>${m}</span>`}).replace(/\b([Bb]us) (\d{2,3}(?:\/\d{2,3})?)/g,'<span class="ln bus"><i>🚌</i>$1 $2</span>');
-const goBox=t=>`<div class="go"><div class="goh"><b>🚇 Getting around</b><span class="gopass">${esc(t.pass)}</span></div><ul>${t.legs.map(l=>`<li><b>${esc(l[0])}</b><span>${lineChips(esc(l[1]))}${l[4]?`<span class="exitl">🚪 ${lineChips(esc(l[4]))}</span>`:""}</span>${(l[2]||l[3])?`<em>${[l[2],l[3]].filter(Boolean).map(x=>x==="pass"?"🎫 pass":x==="booked"?"✓ booked":esc(x)).join(" · ")}</em>`:""}</li>`).join("")}</ul></div>`;
+const goBox=(t,open)=>`<details class="go" ${open?"open":""}><summary class="goh"><b>🚇 Getting around</b><span class="gopass">${esc(t.pass)}</span></summary><ul>${t.legs.map(l=>`<li><b>${esc(l[0])}</b><span>${lineChips(esc(l[1]))}${l[4]?`<span class="exitl">🚪 ${lineChips(esc(l[4]))}</span>`:""}</span>${(l[2]||l[3])?`<em>${[l[2],l[3]].filter(Boolean).map(x=>x==="pass"?"🎫 pass":x==="booked"?"✓ booked":esc(x)).join(" · ")}</em>`:""}</li>`).join("")}</ul></details>`;
 function render(){
   const box=document.getElementById("days");box.innerHTML="";
   const tripOn=todayISO>=DAYS[0].date;
@@ -2017,8 +2024,8 @@ function render(){
     el.innerHTML=`<div class="dayhead"><div class="dpic" style="background:linear-gradient(150deg,${C[d.city]},var(--ink))">${ph?`<img src="${IMG(ph[0],400)}" alt="" loading="lazy" onerror="this.remove()">`:""}<div class="dd"><span>${WD[dt.getDay()]}</span><b>${dt.getDate()}</b><span>${MONTH[dt.getMonth()]}</span></div></div>
       <div class="dtitle"><span class="cityl">${d.date===todayISO?'<span class="todayl">TODAY</span>':past?'<span class="pastl">✓ DONE</span>':""}${cityName} · ${d.stops.length} stops</span><h3>${esc(d.title)}</h3>${chips?`<div class="bchips">${chips}</div>`:""}<div class="hotel">🏨 Tonight: ${esc(hotelFor(d.date))}</div><div class="wx" data-wx="${d.id}" hidden></div></div><span class="chev">›</span></div>
       <div class="body">${ph?`<figure class="dphoto"><img src="${IMG(ph[0],1200)}" alt="${esc(ph[1])}" loading="lazy" onerror="this.parentNode.remove()"><figcaption><span>${esc(ph[1])}</span><a href="${FILEPAGE(ph[0])}" target="_blank" rel="noopener">© Wikimedia Commons ↗</a></figcaption></figure>`:""}
-      ${KEY[d.id]?`<div class="keys"><b>Must know</b><ul>${KEY[d.id].map(k=>`<li>${esc(k)}</li>`).join("")}</ul></div>`:""}
-      ${TRANSIT[d.id]?goBox(TRANSIT[d.id]):""}
+      ${KEY[d.id]?`<details class="keys" ${d.date===todayISO?"open":""}><summary><b>Must know</b><span class="kn">${KEY[d.id].length}</span></summary><ul>${KEY[d.id].map(k=>`<li>${esc(k)}</li>`).join("")}</ul></details>`:""}
+      ${TRANSIT[d.id]?goBox(TRANSIT[d.id],d.date===todayISO):""}
       <div class="tl">${LST.map((E,i)=>{const s=E.s,k=E.k;const done=store[k],skip=store[k+"x"];let prev="";for(let j=i-1;j>=0;j--){if(LST[j].s[4]){prev=LST[j].s[4];break}}
         const [ic,title]=stopIcon(s[1]);const [short,rest]=splitText(s[2]);
         const badge=s[3]==="b"?'<span class="badge b">BOOKED</span>':s[3]==="w"?'<span class="badge w">NOTE</span>':'';const rs=resFor(s[1]);const rbadge=rs?`<span class="badge ${rs[1].startsWith("!")?"r":rs[1].startsWith("✓")?"ok":"n"}">${rs[1]}</span>`:"";const rnote=rs?`<p class="resnote ${rs[1].startsWith("!")?"r":""}">🎫 ${esc(rs[2])}</p>`:"";
@@ -2107,6 +2114,9 @@ document.querySelectorAll(".pc").forEach(p=>p.onclick=p.onkeydown=e=>{if(e.type=
     [["it","Italy"],["tr","Turkey"]].forEach(([k,name])=>{const ch=document.getElementById("call-"+k),ok=awake(t[k].h)&&awake(t.jp.h);
       ch.className="callhint "+(ok?"ok":"no");ch.title="Calls between 8:00 and 23:00 at both ends";
       ch.textContent=ok?`📞 Call ${name}: good time`:(awake(t[k].h)?`😴 ${name}: OK there, but it's night in Japan`:`😴 ${name}: asleep (${String(t[k].h).padStart(2,"0")}:${String(t[k].mi).padStart(2,"0")})`)})}
+  const tick0=tick;tick=function(){tick0();const now=new Date(),h=k=>{const n=get(k,now);return String(n.h).padStart(2,"0")+":"+String(n.mi).padStart(2,"0")};
+    document.getElementById("clocksum").innerHTML=`🕐 <span>Japan <b>${h("jp")}</b></span><span>Italy <b>${h("it")}</b></span><span>Turkey <b>${h("tr")}</b></span>`};
+  const cb=document.getElementById("clockbox");if(store.clkOpen)cb.open=true;cb.ontoggle=()=>{store.clkOpen=cb.open;save()};
   tick();setInterval(tick,1000);
 })();
 
@@ -2185,8 +2195,8 @@ function taxi(h){const nk="jpn-"+h,ak="addr-"+h;const name=store[nk]||HOTELJP[h]
    <p class="sub" style="font-size:12px;margin-top:10px">Name and address are editable: check them against your booking once. Saved on this phone.</p>`);
   d.querySelectorAll("[contenteditable]").forEach(el=>el.oninput=()=>{store[el.dataset.k]=el.textContent.trim();save()})}
 const SOSF=[["ins","Travel insurance company"],["pol","Policy number"],["insph","Insurance 24 h assistance phone"],["blood","Blood types (Mine / Carmine)"],["med","Allergies & medication"],["ice","Family contact at home"]];
-function sosHTML(){const iso=DAYS.some(d=>d.date===todayISO)&&todayISO>"2026-12-20"?todayISO:"2026-12-21";const h=hotelFor(iso);
-  return `<h3>🆘 Emergency card</h3><p class="sub">Works offline. Fill in the boxes once; they're saved on this phone.</p>
+function sosHTML(head=true){const iso=DAYS.some(d=>d.date===todayISO)&&todayISO>"2026-12-20"?todayISO:"2026-12-21";const h=hotelFor(iso);
+  return `${head?"<h3>🆘 Emergency card</h3>":""}<p class="sub">Works offline. Fill in the boxes once; they're saved on this phone.</p>
   <div class="sosgrid"><a class="sosbig" href="tel:110"><b>110</b>🚓 Police</a><a class="sosbig" href="tel:119"><b>119</b>🚑 Ambulance · 🚒 Fire</a>
    <a class="sosbig g" href="tel:+81-50-3816-2787"><b>050-3816-2787</b>📞 Japan Visitor Hotline · 24 h, English</a></div>
   <p class="jpph"><span class="jp">救急車をお願いします</span> kyūkyūsha o onegai shimasu · “An ambulance, please”<br>
@@ -2197,7 +2207,7 @@ function sosHTML(){const iso=DAYS.some(d=>d.date===todayISO)&&todayISO>"2026-12-
   <div class="links"><a href="${M("Embassy of Italy in Tokyo")}" target="_blank" rel="noopener">🇮🇹 Italian Embassy, Tokyo</a><a href="${M("Consulate General of Italy in Osaka")}" target="_blank" rel="noopener">🇮🇹 Italian Consulate, Osaka</a><a href="${M("Embassy of the Republic of Türkiye in Tokyo")}" target="_blank" rel="noopener">🇹🇷 Turkish Embassy, Tokyo</a></div>
   <div class="sosf">${SOSF.map(([k,l])=>`<label>${l}<input data-sos="${k}" value="${esc(store["sos-"+k]||"")}" autocomplete="off"></label>`).join("")}</div>`}
 function wireSos(root){root.querySelectorAll("[data-sos]").forEach(i=>i.oninput=()=>{store["sos-"+i.dataset.sos]=i.value;save()});root.querySelectorAll("[data-taxi]").forEach(b=>b.onclick=()=>taxi(b.dataset.taxi))}
-function renderSos(){const el=document.getElementById("sos");if(el){el.innerHTML=sosHTML();wireSos(el)}}
+function renderSos(){const el=document.getElementById("sos");if(el){el.innerHTML=sosHTML(false);wireSos(el)}}
 function sosDlg(){const d=dlg(`<div class="sos">${sosHTML()}</div>`);wireSos(d);d.onclose=renderSos}
 
 // ===================== "now" bar (during the trip) =====================
